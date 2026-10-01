@@ -1,4 +1,4 @@
-# eval-pipeline-split
+# annotation-benchmark
 
 The cell-type annotation benchmark, split in two linked Nextflow pipelines. It continues the `unlabeled-cells-cutoff` branch of `nextflow_eval_pipeline`.
 
