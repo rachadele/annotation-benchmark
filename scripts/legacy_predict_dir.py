@@ -53,7 +53,7 @@ for r in rows:
         os.makedirs(out, exist_ok=True)
         for src, name in ((arg("query_path"), f"{query}.obs.relabel.tsv"), (arg("probs"), "probs.tsv.gz"),
                           (arg("ref_counts"), "ref_counts.tsv"), (arg("ref_region_mapping"), "ref_region.yaml")):
-            shutil.copy(os.path.realpath(f"{d}/{src}"), f"{out}/{name}")
+            shutil.copy(os.path.realpath(os.path.join(d, src)), f"{out}/{name}")
         manifest["probs_sha256"][f"{method}/{study}/{ref}/{query}"] = sha(f"{out}/probs.tsv.gz")
         n += 1
 manifest["n_prediction_sets"] = n
