@@ -1,0 +1,6 @@
+cell_type	subclass
+cap venous	Endothelial
+cap arterial	Endothelial
+interferon	Endothelial
+arterial	Endothelial
+venous	Endothelial

@@ -1,0 +1,11 @@
+cell_type	subclass
+D1	GABAergic
+D2	GABAergic
+Oligo	Oligodendrocyte
+Endo	Endothelial
+OPC	OPC
+Astro	Astrocyte
+Inhib	GABAergic
+NB	Neural stem cell
+Micro	Microglia
+NFO	Oligodendrocyte

@@ -1,0 +1,7 @@
+cell_type	subclass
+Oligodendrocytes	Oligodendrocyte
+Excitatory neurons	Glutamatergic
+Astrocytes	Astrocyte
+Inhibitory neurons	GABAergic
+Microglia	Microglia
+OPC	OPC
