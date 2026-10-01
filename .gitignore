@@ -1,0 +1,11 @@
+work/
+.nextflow*
+logs/
+__pycache__/
+*.pyc
+*.h5ad
+*.rds
+*model.pt
+.DS_Store
+slurm*
+.nfs*
