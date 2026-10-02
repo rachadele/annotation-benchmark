@@ -11,8 +11,8 @@ import argparse
 # Function to parse command line arguments
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Classify cells given 1 ref and 1 query")
-    parser.add_argument('--query_path', type=str, default="/space/grp/rschwartz/rschwartz/cpsc545_proj/mapped_queries/velmeshev/whole_cortex/subsample_1000/query_mapped.h5ad")
-    parser.add_argument('--ref_path', type=str, default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/refs/whole_cortex.h5ad") #nargs ="+")
+    parser.add_argument('--query_path', type=str, required=True)
+    parser.add_argument('--ref_path', type=str, required=True) #nargs ="+")
     parser.add_argument('--ref_keys', type=str, nargs='+', default=["subclass", "class", "family"])
     parser.add_argument('--n_neighbors', type=int, default=15,
                         help="Number of neighbors for kNN classifier")

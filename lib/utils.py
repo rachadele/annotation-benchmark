@@ -186,8 +186,19 @@ def split_refs(obs, split_column, census, organism, dataset_info, subsample=500,
     return refs
 
 
-def get_original_celltypes(columns_file="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/author_cell_annotations/2025-01-30/original_celltype_columns.tsv", 
-                           author_annotations_path="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/author_cell_annotations/2025-01-30"):
+DEFAULT_AUTHOR_ANNOTATIONS_DIR = "/space/grp/rschwartz/rschwartz/eval-references/meta/author_cell_annotations/2025-01-30"
+
+
+def get_original_celltypes(columns_file=None, author_annotations_path=None):
+    """Load author cell type labels. Defaults to eval-references (census 2025-01-30);
+    pass both paths for another census version."""
+    if author_annotations_path is None:
+        author_annotations_path = DEFAULT_AUTHOR_ANNOTATIONS_DIR
+    if columns_file is None:
+        columns_file = os.path.join(author_annotations_path, "original_celltype_columns.tsv")
+    for _p in (columns_file, author_annotations_path):
+        if not os.path.exists(_p):
+            raise FileNotFoundError(f"author cell annotation path not found: {_p}. Pass columns_file and author_annotations_path for an existing census version directory.")
     original_celltype_columns = pd.read_csv(columns_file, sep="\t", low_memory=False)
 
     original_celltypes = {}
