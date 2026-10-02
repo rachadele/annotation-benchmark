@@ -19,14 +19,15 @@ parser$add_argument("--max.features", type="integer", help="Maximum number of fe
 parser$add_argument("--k.anchor", type="integer", help="Number of anchors", default=10)
 parser$add_argument("--k.score", type="integer", help="?", default=30)
 parser$add_argument("--cutoff", type="numeric", help="Cutoff threshold for label transfer prediction scores", default=0)
-parser$add_argument("--ref_path", type="character", help="path to references", default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/hsap/5a/63c1d6a04533847974ca79ff1c78d6/Human_Multiple_Cortical_Areas_SMART-seq.rds")
-parser$add_argument("--query_path", type="character", help="path to query", default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/hsap/f8/d34f68aa04073bd5acabfdf0c2a78a/GSE180670_1036084_processed.rds")
+parser$add_argument("--ref_path", type="character", help="path to references")
+parser$add_argument("--query_path", type="character", help="path to query")
 parser$add_argument("--k.weight", type="integer", help="k.weight", default=50)
 parser$add_argument("--normalization_method", type="character", help="Normalization method", default="SCT")
 parser$add_argument("--nfeatures", type="integer", help="Number of variable features to use for dim reduction", default=2000)
 
 
 args <- parser$parse_args()
+if (is.null(args$ref_path) || is.null(args$query_path)) stop("--ref_path and --query_path are required")
 # Extract arguments from the parsed list    
 #batch_key <- args$batch_key
 integration_method <- args$integration_method
