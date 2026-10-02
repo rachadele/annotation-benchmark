@@ -24,13 +24,13 @@ if [ ! -d "$queries_dir" ]; then
     $py scripts/build_unlabeled_queries.py --src "$src" --dest "$queries_dir" --studies $studies
 fi
 
-# 2. stage 1: probabilities (--git_branch reuses the human reference caches built on ma-et-al-support)
+# 2. stage 1: probabilities (--git_branch reuses the human reference caches of knn-and-ma-et-al (current human source, has the kNN refs))
 (cd predict && nextflow run main.nf -params-file params.hs.json \
     --queries_adata "$queries_dir/h5ad/**h5ad" \
     --outdir "$pred" \
     --subsample_ref "$subsample_ref" --subsample_query "$subsample_query" \
     --ref_split dataset_id --normalization_method SCT --subset_type sample --batch_correct true \
-    --git_branch ma-et-al-support \
+    --git_branch knn-and-ma-et-al \
     -profile conda -resume -process.executor slurm)
 
 find "$pred/predictions" -name probs.tsv.gz | head -3
