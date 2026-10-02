@@ -1,7 +1,7 @@
 process MAP_QUERY {
     label 'process_high'
     conda '/home/rschwartz/anaconda3/envs/scanpyenv'
-    publishDir "${params.outdir}/queries", mode: 'copy', pattern: "*_raw.h5ad"   // raw query cells with QC metrics, read by the scoring pipeline's QC plots
+    publishDir "${params.outdir}/queries", mode: 'symlink', pattern: "*_raw.h5ad"   // symlinks into work/ for inspection only, not read by stage 2
 
     input:
     val model_path
