@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"defaultRenderer": "elk"}}}%%
+flowchart LR
+    Q["Cells to label<br/>and author labels"] --> MQ["Fit cells to<br/>the scVI model"]
+    REF[("Reference datasets<br/>(saved for reuse)")] --> PRE["Prepare references"]
+    PRE --> MQ
+    MQ --> SCVI["scVI classifiers<br/>(random forest, kNN)"]
+    MQ --> SEU["Seurat classifier"]
+    SCVI --> PUB["Save probabilities"]
+    SEU --> PUB
+    PUB --> PD[("Probability for each<br/>cell type, per cell")]
+
+    PD2[("Probability for each<br/>cell type, per cell<br/>(output of stage 1)")] --> SCO["Apply each confidence cutoff<br/>and score the labels"]
+    SCO --> QC["Make confusion matrices<br/>and unlabeled-cell QC"]
+    QC --> RES[("Scores and plots<br/>per cutoff")]
+    RES --> ES["Summarize across runs<br/>(evaluation_summary.nf)"]
+
+    classDef up fill:#dbeafe,stroke:#2563eb
+    classDef mid fill:#dcfce7,stroke:#16a34a
+    classDef down fill:#fef3c7,stroke:#d97706
+    class Q,REF,PD2 up
+    class PRE,MQ,SCVI,SEU,PUB,SCO,QC mid
+    class PD,RES,ES down
