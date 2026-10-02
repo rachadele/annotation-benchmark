@@ -62,7 +62,7 @@ Code changes are in place in the `census-map-fixes` worktree, uncommitted. Nothi
 - `scripts/build_unlabeled_queries.py` (new): builds the augmented CTAs and h5ads (see below).
 - `scripts/run_mmus_sweep_with_unlabeled.sh` (new): copy of the census-fix sweep that sets `--queries_adata` and a new `--outdir`.
 
-Known side effect: QC_REPORTING left-joins predictions onto the raw h5ad, so unlabeled cells show up in the QC plots with NaN predictions.
+(QC_REPORTING is commented out in `score/main.nf` for now, so this does not apply until it is re-enabled.) Known side effect: QC_REPORTING left-joins predictions onto the raw h5ad, so unlabeled cells show up in the QC plots with NaN predictions.
 
 ### Build script behaviour
 

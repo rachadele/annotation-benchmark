@@ -10,7 +10,7 @@
 nextflow.enable.dsl = 2
 
 include { SCORE_CUTOFFS } from "$projectDir/modules/local/score_cutoffs/main"
-include { QC_REPORTING  } from "$projectDir/subworkflows/local/qc_reporting/main"
+//include { QC_REPORTING  } from "$projectDir/subworkflows/local/qc_reporting/main"
 include { SAVE_PARAMS   } from "$projectDir/modules/local/save_params/main"
 
 workflow {
@@ -27,10 +27,11 @@ workflow {
 
     SCORE_CUTOFFS(params.ref_keys.join(' '), predictions)
 
-    QC_REPORTING(
-        SCORE_CUTOFFS.out.predicted_meta_channel,
-        Channel.fromPath("${params.predict_dir}/queries/*_raw.h5ad")
-    )
+    // QC plots and MultiQC report switched off for now
+    //QC_REPORTING(
+    //    SCORE_CUTOFFS.out.predicted_meta_channel,
+    //    Channel.fromPath("${params.predict_dir}/queries/*_raw.h5ad")
+    //)
 
     SAVE_PARAMS()
 }
