@@ -50,10 +50,13 @@ def compare(key):
     old = pd.read_csv(pf[0], sep="\t", usecols=["sample_id", "cell_id", "confidence"], dtype={"sample_id": str, "cell_id": str})
     m = new.merge(old, on=["sample_id", "cell_id"], how="outer", indicator=True)
     both = m[m["_merge"] == "both"]
-    d = (both["new_top"] - both["confidence"]).abs()
+    sd = both["new_top"] - both["confidence"]
+    d = sd.abs()
     return {**row, "status": "ok", "n_new": len(new), "n_old": len(old), "n_both": len(both),
             "new_only": int((m["_merge"] == "left_only").sum()), "old_only": int((m["_merge"] == "right_only").sum()),
-            "max_abs_diff": float(d.max()) if len(d) else np.nan, "n_over_tol": int((d > args.tol).sum())}
+            "max_abs_diff": float(d.max()) if len(d) else np.nan, "n_over_tol": int((d > args.tol).sum()),
+            "mean_signed_diff": float(sd.mean()) if len(sd) else np.nan,
+            "n_new_lower": int((sd < -args.tol).sum()), "n_new_higher": int((sd > args.tol).sum())}
 
 
 keys = []
@@ -76,6 +79,8 @@ summary = {
     "cells_new_only": int(ok["new_only"].sum()),
     "cells_old_only": int(ok["old_only"].sum()),
     "cells_over_tol": int(ok["n_over_tol"].sum()),
+    "cells_new_lower_confidence": int(ok["n_new_lower"].sum()),
+    "cells_new_higher_confidence": int(ok["n_new_higher"].sum()),
     "sets_with_any_over_tol": int((ok["n_over_tol"] > 0).sum()),
     "max_abs_diff_overall": float(ok["max_abs_diff"].max()) if len(ok) else None,
     "tol": args.tol,
