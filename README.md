@@ -30,8 +30,6 @@ Stage 2 reads only what stage 1 publishes, so scoring logic can change without r
   predictions/<method>/<study>/<ref>/<query>/
       <query>.obs.relabel.tsv   query cells with ground truth and QC columns
       probs.tsv.gz              per-cell probability of every reference label
-      ref_counts.tsv            reference cells per label (ref_support)
-      ref_region.yaml           reference region mapping
   queries/<query>_raw.h5ad      symlink into work/ for inspection only (stage 2 does not read it; the QC columns are in the obs.relabel.tsv)
   params.yaml                   parameters, git commit
 ```
@@ -40,7 +38,7 @@ Stage 1 has no cutoff and no `use_gap`.
 
 ## Stage 2 output
 
-`nextflow run score/main.nf --predict_dir <predict outdir>` writes to the same place as the old single pipeline, with `gap_<use_gap>` above `ref_<N>`:
+`nextflow run score/main.nf --predict_dir <predict outdir> --ref_dir <reference storeDir>/refs` (the storeDir has one folder per ref subsample, so use the `sub_<N>` that matches `ref_<N>`) writes to the same place as the old single pipeline, with `gap_<use_gap>` above `ref_<N>`:
 
 ```
 .../results/<prefix>/gap_<use_gap>/ref_<N>/cutoff_<c>/<method>/<study>/<ref>/<query>/
@@ -53,3 +51,5 @@ Stage 1 has no cutoff and no `use_gap`.
 ## Checks
 
 `scripts/test_score_legacy.sh` rebuilds a stage 1 dir from the finished mouse run of the old pipeline (`scripts/legacy_predict_dir.py`), scores it at cutoffs 0 and 0.25, and compares every table with the old output (`scripts/compare_score_runs.py`).
+
+`scripts/compare_predict_runs.py` checks stage 1 against the old pipeline on the queries that were re-run. For the human unlabeled run (276 queries, 9,108 sets, `validation/predict_vs_old_human/`), the top probability per cell matched the old `knn-and-ma-et-al` output for all 303,600 compared cells of scVI RF and scVI kNN. Seurat matched in every set without extra cells (all of Ling-2024) and differed in 916 of the 924 sets where the new query includes author-unlabeled cells, which is expected because Seurat's normalization and anchoring use the whole query.

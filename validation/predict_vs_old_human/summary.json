@@ -1,0 +1,32 @@
+{
+ "sets_in_new_run": 9108,
+ "status_counts": {
+  "ok": 9108
+ },
+ "queries_in_new_run": 276,
+ "queries_compared": 276,
+ "cells_compared": 910800,
+ "cells_new_only": 117381,
+ "cells_old_only": 0,
+ "cells_over_tol": 23611,
+ "sets_with_any_over_tol": 916,
+ "max_abs_diff_overall": 0.811526354624321,
+ "tol": 0.011,
+ "by_method": {
+  "scvi_knn": {
+   "sets": 3036,
+   "cells": 303600,
+   "cells_over_tol": 0
+  },
+  "scvi_rf": {
+   "sets": 3036,
+   "cells": 303600,
+   "cells_over_tol": 0
+  },
+  "seurat": {
+   "sets": 3036,
+   "cells": 303600,
+   "cells_over_tol": 23611
+  }
+ }
+}
