@@ -1,0 +1,13 @@
+{
+ "created": "2026-10-05T14:53:53",
+ "new": "/cosmos/data/nextflow-eval-pipeline/results/human_unlabeled_subset/gap_false/ref_500",
+ "old": "/cosmos/data/nextflow-eval-pipeline/results/knn-and-ma-et-al/2024-07-01/homo_sapiens/100/dataset_id/SCT/gap_false/ref_500",
+ "cutoffs": [
+  "0",
+  "0.25"
+ ],
+ "sets_in_new": 528,
+ "sets_compared": 528,
+ "tol": 1e-09,
+ "script_sha256": "0e098675adffbf66cc2f6437cadcf70f7f2a30dd0b414a6bf9078b460de17e70"
+}

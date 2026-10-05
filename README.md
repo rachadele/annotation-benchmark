@@ -53,3 +53,6 @@ Stage 1 has no cutoff and no `use_gap`.
 `scripts/test_score_legacy.sh` rebuilds a stage 1 dir from the finished mouse run of the old pipeline (`scripts/legacy_predict_dir.py`), scores it at cutoffs 0 and 0.25, and compares every table with the old output (`scripts/compare_score_runs.py`).
 
 `scripts/compare_predict_runs.py` checks stage 1 against the old pipeline on the queries that were re-run. For the human unlabeled run (276 queries, 9,108 sets, `validation/predict_vs_old_human/`), the top probability per cell matched the old `knn-and-ma-et-al` output for all 303,600 compared cells of scVI RF and scVI kNN. Seurat matched in every set without extra cells (all of Ling-2024) and differed in 916 of the 924 sets where the new query includes author-unlabeled cells, which is expected because Seurat's normalization and anchoring use the whole query.
+
+`scripts/compare_f1_old_new.py` compares query-level F1 and accuracy of a `score/` run with the old pipeline. On the human subset `GSE180670` and `GSE211870` (88 sets per method, cutoffs 0 and 0.25, `validation/f1_old_vs_new_human/`), scVI RF and kNN scores were identical in every set. Seurat's mean macro F1 went from 0.634 to 0.651 and accuracy from 0.692 to 0.736 (31 sets higher, 15 lower, 42 identical), so extra unlabeled cells in the query did not lower Seurat's scores on average.
+
