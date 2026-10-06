@@ -3,12 +3,18 @@
 Right: mean of each metric, old vs new, Seurat. Cutoff 0.
 Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_f1_old_new.py
 Reads validation/f1_old_vs_new_human/f1_old_vs_new.tsv (from compare_f1_old_new.py); writes f1_old_vs_new.png beside it."""
+import argparse
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-d = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/f1_old_vs_new_human"
+ap = argparse.ArgumentParser()
+ap.add_argument("--dir", default="/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/f1_old_vs_new_human")
+ap.add_argument("--organism", default="human")
+ap.add_argument("--studies", default="GSE180670 and GSE211870")
+args = ap.parse_args()
+d = args.dir
 df = pd.read_csv(f"{d}/f1_old_vs_new.tsv", sep="\t")
 df = df[(df.cutoff.astype(float) == 0.0) & df.in_new & df.in_old]
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 5.4), gridspec_kw=dict(width_ratios=[1, 1]))
@@ -29,9 +35,11 @@ for i, (lab, suf, col) in enumerate([("Old run", "old", "#2563eb"), ("New run (w
 bx.set_xticks(range(4)); bx.set_xticklabels(["Macro F1", "Weighted F1", "Micro F1", "Accuracy"])
 bx.set_ylim(0, 1.05); bx.set_title(f"Seurat mean over {len(s)} sets", fontsize=10); bx.legend(frameon=False, fontsize=8, loc="upper left")
 lo, hi = int(((s.macro_f1_new - s.macro_f1_old) < -1e-9).sum()), int(((s.macro_f1_new - s.macro_f1_old) > 1e-9).sum())
-cap = ("What: query-level F1 and accuracy for 88 human query x reference sets (GSE180670 and GSE211870, ref_500, cutoff 0), old pipeline vs new predict/ + score/ run.\n"
-       "Read: on the dashed line = unchanged. Left, every scVI set sits on it; Seurat sets move. Right, Seurat means.\n"
-       f"Shows: scVI identical. Seurat macro F1 is lower in {lo} sets, higher in {hi}, unchanged in {len(s)-lo-hi}; the new run also scores author-unlabeled cells.")
+v = df[df.method != "seurat"]
+nv = int(((v.macro_f1_new - v.macro_f1_old).abs() > 1e-9).sum())
+cap = (f"What: query-level F1 and accuracy for {len(s)} {args.organism} query x reference sets ({args.studies}, ref_500, cutoff 0), run without author-unlabeled cells (old) vs run with them (new).\n"
+       "Read: on the dashed line = unchanged. Left, scVI sets sit on it; Seurat sets move. Right, Seurat means.\n"
+       f"Shows: scVI macro F1 differs in {nv} of {len(df[df.method != 'seurat'])} scVI sets. Seurat macro F1 is lower in {lo} sets, higher in {hi}, unchanged in {len(s)-lo-hi}; the new run also scores author-unlabeled cells.")
 fig.text(0.01, 0.01, cap, fontsize=7, va="bottom", ha="left")
 fig.tight_layout(rect=(0, 0.1, 1, 1))
 fig.savefig(f"{d}/f1_old_vs_new.png", dpi=200, facecolor="white")
