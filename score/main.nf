@@ -16,13 +16,20 @@ include { SAVE_PARAMS   } from "$projectDir/modules/local/save_params/main"
 workflow {
     if (!params.predict_dir) error "set --predict_dir to the stage 1 output dir (the one that holds predictions/ and queries/)"
 
-    // predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv, probs.tsv.gz, ref_counts.tsv, ref_region.yaml}
+    // --ref_dir is the stage 1 reference storeDir refs/ folder; there is one per ref subsample (sub_50, sub_100, sub_500), so it must match --predict_dir
+    if (!params.ref_dir) error "set --ref_dir to the stage 1 reference storeDir refs/ folder (e.g. data/refs_scvi/homo_sapiens/2024-07-01/brain/dataset_id/sub_500/refs)"
+    def ref_dir = params.ref_dir
+
+    // predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv, probs.tsv.gz}, plus <ref_dir>/{<ref>.ref_counts.tsv, ref_region.yaml}
     predictions = Channel.fromPath("${params.predict_dir}/predictions/*/*/*/*/probs.tsv.gz")
         .map { probs ->
             def d = probs.parent
             def query_name = d.name
-            [d.parent.parent.parent.name, d.parent.parent.name, d.parent.name, query_name,
-             d.resolve("${query_name}.obs.relabel.tsv"), probs, d.resolve('ref_counts.tsv'), d.resolve('ref_region.yaml')]
+            def ref_name = d.parent.name
+            [d.parent.parent.parent.name, d.parent.parent.name, ref_name, query_name,
+             d.resolve("${query_name}.obs.relabel.tsv"), probs,
+             file("${ref_dir}/${ref_name}.ref_counts.tsv", checkIfExists: true),
+             file("${ref_dir}/ref_region.yaml", checkIfExists: true)]
         }
 
     SCORE_CUTOFFS(params.ref_keys.join(' '), predictions)

@@ -4,7 +4,8 @@
 Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/legacy_predict_dir.py --run <old cutoff dir> --dest <new predict dir>
 Each CLASSIFY_ALL task of the old run (listed in <run>/trace.txt) still has its inputs in the work dir: the
 query obs.relabel.tsv, the probabilities, ref_counts and ref_region.yaml. They are copied to
-<dest>/predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv,probs.tsv.gz,ref_counts.tsv,ref_region.yaml}.
+<dest>/predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv,probs.tsv.gz}, <dest>/ref_counts/<ref>.ref_counts.tsv
+and <dest>/ref_region.yaml.
 The raw query h5ads (MAP_QUERY outputs) are symlinked to <dest>/queries/. Writes <dest>/legacy_manifest.json with the
 source run, the work dirs read and sha256 of every probabilities file.
 """
@@ -51,9 +52,11 @@ for r in rows:
         study = query.split("_")[0]
         out = f"{args.dest}/predictions/{method}/{study}/{ref}/{query}"
         os.makedirs(out, exist_ok=True)
-        for src, name in ((arg("query_path"), f"{query}.obs.relabel.tsv"), (arg("probs"), "probs.tsv.gz"),
-                          (arg("ref_counts"), "ref_counts.tsv"), (arg("ref_region_mapping"), "ref_region.yaml")):
+        for src, name in ((arg("query_path"), f"{query}.obs.relabel.tsv"), (arg("probs"), "probs.tsv.gz")):
             shutil.copy(os.path.realpath(os.path.join(d, src)), f"{out}/{name}")
+        os.makedirs(f"{args.dest}/ref_counts", exist_ok=True)
+        shutil.copy(os.path.realpath(os.path.join(d, arg("ref_counts"))), f"{args.dest}/ref_counts/{ref}.ref_counts.tsv")
+        shutil.copy(os.path.realpath(os.path.join(d, arg("ref_region_mapping"))), f"{args.dest}/ref_region.yaml")
         manifest["probs_sha256"][f"{method}/{study}/{ref}/{query}"] = sha(f"{out}/probs.tsv.gz")
         n += 1
 manifest["n_prediction_sets"] = n
