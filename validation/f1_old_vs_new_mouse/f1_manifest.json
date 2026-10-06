@@ -1,0 +1,13 @@
+{
+ "created": "2026-10-06T16:03:40",
+ "new": "/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes_with_unlabeled_test/mus_musculus/ratio_native/ref_500",
+ "old": "/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_500",
+ "cutoffs": [
+  "0",
+  "0.25"
+ ],
+ "sets_in_new": 1800,
+ "sets_compared": 1560,
+ "tol": 1e-09,
+ "script_sha256": "0e098675adffbf66cc2f6437cadcf70f7f2a30dd0b414a6bf9078b460de17e70"
+}
