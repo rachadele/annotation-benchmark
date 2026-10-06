@@ -22,7 +22,6 @@ include { MAP_QUERY          } from "$projectDir/modules/local/map_query/main"
 include { PREPARE_REFERENCES } from "$projectDir/subworkflows/local/prepare_references/main"
 include { SCVI_PIPELINE      } from "$projectDir/subworkflows/local/scvi_pipeline/main"
 include { SEURAT_PIPELINE    } from "$projectDir/subworkflows/local/seurat_pipeline/main"
-include { PUBLISH_PREDICTIONS } from "$projectDir/modules/local/publish_predictions/main"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -94,11 +93,7 @@ workflow {
         PREPARE_REFERENCES.out.ref_counts
     )
 
-    // Publish probabilities of every method/reference/query for the scoring pipeline
-    PUBLISH_PREDICTIONS(
-        SCVI_PIPELINE.out.predictions.concat(SEURAT_PIPELINE.out.predictions),
-        PREPARE_REFERENCES.out.ref_region_mapping
-    )
+    // Probabilities are published by SCVI_PREDICT and PREDICT_SEURAT (publishDir in each module)
 
     // Save parameters
     SAVE_PARAMS()

@@ -24,7 +24,7 @@ Run from inside the pipeline directory. Both use the `conda` profile and `-resum
 cd predict && nextflow run main.nf -profile conda -params-file params.mm.json -resume
 
 # Stage 2
-cd score && nextflow run main.nf -profile conda -resume --predict_dir <predict outdir>/ref_500 \
+cd score && nextflow run main.nf -profile conda -resume --predict_dir <predict outdir>/ref_500 --ref_dir <ref storeDir>/sub_500/refs \
     --cutoffs 0,0.25 --use_gap false [--qc_cutoffs 0.25]
 ```
 

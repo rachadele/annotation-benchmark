@@ -1,6 +1,17 @@
 process SCVI_PREDICT {
     label 'process_medium'
     conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    // Stage 1 output: predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv, probs.tsv.gz}
+    publishDir "${params.outdir}/predictions", mode: 'copy', saveAs: { fn ->
+        def q = fn.contains('.obs.relabel.tsv') ? fn.split('\\.obs.relabel.tsv')[0] : query_path.getName().split('_processed.h5ad')[0]
+        def d = "scvi_rf/${q.split('_')[0]}/${ref_path.getName().split('\\.')[0]}/${q}"
+        fn.endsWith('.obs.relabel.tsv') ? "${d}/${fn}" : fn.contains('.rf.prob.') ? "${d}/probs.tsv.gz" : null
+    }
+    publishDir "${params.outdir}/predictions", mode: 'copy', saveAs: { fn ->
+        def q = fn.contains('.obs.relabel.tsv') ? fn.split('\\.obs.relabel.tsv')[0] : query_path.getName().split('_processed.h5ad')[0]
+        def d = "scvi_knn/${q.split('_')[0]}/${ref_path.getName().split('\\.')[0]}/${q}"
+        fn.endsWith('.obs.relabel.tsv') ? "${d}/${fn}" : fn.contains('.knn.prob.') ? "${d}/probs.tsv.gz" : null
+    }
 
     input:
     tuple val(query_path), val(ref_path)
