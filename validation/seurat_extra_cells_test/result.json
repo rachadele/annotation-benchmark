@@ -1,0 +1,24 @@
+{
+ "query": "GSE180670_1036082_GSM5467450",
+ "ref": "Dissection_Angular_gyrus_AnG",
+ "cells_rerun_all": 140,
+ "cells_rerun_labeled": 100,
+ "a_rerun_all_vs_run_new": {
+  "cells": 140,
+  "cells_over_tol": 0,
+  "max_abs_diff": 0.0,
+  "mean_signed_diff_a_minus_b": 0.0
+ },
+ "b_rerun_labeled_vs_run_old": {
+  "cells": 100,
+  "cells_over_tol": 0,
+  "max_abs_diff": 0.0,
+  "mean_signed_diff_a_minus_b": 0.0
+ },
+ "c_rerun_all_vs_rerun_labeled": {
+  "cells": 100,
+  "cells_over_tol": 50,
+  "max_abs_diff": 0.534894103306078,
+  "mean_signed_diff_a_minus_b": 0.11705858660607069
+ }
+}
