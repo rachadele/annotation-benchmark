@@ -11,3 +11,4 @@ slurm*
 .nfs*
 data/
 .vscode/
+meta/author_cell_annotations/**/*.obs.tsv
