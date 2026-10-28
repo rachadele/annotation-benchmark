@@ -32,3 +32,5 @@ smooth muscle cell	SMC	Vascular	Vascular	Non-neuron
 B cell	B Cell	Immune	Immune	Non-neuron
 erythroid lineage cell	Erythroid	Vascular	Vascular	Non-neuron
 T cell	T Cell	Immune	Immune	Non-neuron
+VIP GABAergic interneuron	VIP	VIP	GABAergic	GABAergic
+PAX6 GABAergic cortical interneuron	PAX6	PAX6	GABAergic	GABAergic
