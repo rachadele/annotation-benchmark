@@ -12,3 +12,5 @@ slurm*
 data/
 .vscode/
 meta/author_cell_annotations/**/*.obs.tsv
+validation/seurat_extra_cells_test/all/
+validation/seurat_extra_cells_test/labeled/
