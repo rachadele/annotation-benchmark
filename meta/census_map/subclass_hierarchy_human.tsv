@@ -1,0 +1,26 @@
+subclass	class	family	global
+LAMP5	LAMP5	GABAergic	GABAergic
+VIP	VIP	GABAergic	GABAergic
+SNCG	SNCG	GABAergic	GABAergic
+PAX6	PAX6	GABAergic	GABAergic
+PVALB	PVALB	GABAergic	GABAergic
+SST	SST	GABAergic	GABAergic
+Chandelier	Chandelier	GABAergic	GABAergic
+L2/3-6 IT	L2/3-6 IT	Glutamatergic	Glutamatergic
+L5 ET	deep layer non-IT	Glutamatergic	Glutamatergic
+L5/6 NP	deep layer non-IT	Glutamatergic	Glutamatergic
+L6 CT	deep layer non-IT	Glutamatergic	Glutamatergic
+L6b	deep layer non-IT	Glutamatergic	Glutamatergic
+Oligodendrocyte	Oligodendrocyte	Oligodendrocyte	Non-neuron
+OPC	OPC	OPC	Non-neuron
+Astrocyte	Astrocyte	Astrocyte	Non-neuron
+Microglia	Microglia	Microglia	Non-neuron
+VLMC	Vascular	Vascular	Non-neuron
+Pericyte	Vascular	Vascular	Non-neuron
+Endothelial	Vascular	Vascular	Non-neuron
+Macrophage	Immune	Immune	Non-neuron
+Myeloid	Immune	Immune	Non-neuron
+SMC	Vascular	Vascular	Non-neuron
+B Cell	Immune	Immune	Non-neuron
+Erythroid	Vascular	Vascular	Non-neuron
+T Cell	Immune	Immune	Non-neuron

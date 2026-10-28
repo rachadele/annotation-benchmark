@@ -1,0 +1,68 @@
+cell_type	cell_type_ontology_term_id	collection_name	n_cells	census_version	queried
+B cell	CL:0000236	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	53	2024-07-01	2026-10-26
+L2/3 intratelencephalic projecting glutamatergic neuron	CL:4030059	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	35993	2024-07-01	2026-10-26
+L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	652619	2024-07-01	2026-10-26
+L2/3-6 intratelencephalic projecting glutamatergic neuron	CL:4023040	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	451902	2024-07-01	2026-10-26
+L5 extratelencephalic projecting glutamatergic cortical neuron	CL:4023041	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	256	2024-07-01	2026-10-26
+L5 extratelencephalic projecting glutamatergic cortical neuron	CL:4023041	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	3626	2024-07-01	2026-10-26
+L5 extratelencephalic projecting glutamatergic cortical neuron	CL:4023041	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	6288	2024-07-01	2026-10-26
+L5/6 near-projecting glutamatergic neuron of the primary motor cortex	CL:4023043	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	1215	2024-07-01	2026-10-26
+L6 corticothalamic-projecting glutamatergic cortical neuron	CL:4023042	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	2150	2024-07-01	2026-10-26
+L6 corticothalamic-projecting glutamatergic cortical neuron	CL:4023042	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	2556	2024-07-01	2026-10-26
+L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex	CL:4023050	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	4206	2024-07-01	2026-10-26
+L6b glutamatergic cortical neuron	CL:4023038	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	1739	2024-07-01	2026-10-26
+L6b glutamatergic cortical neuron	CL:4023038	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	18059	2024-07-01	2026-10-26
+L6b glutamatergic cortical neuron	CL:4023038	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	17677	2024-07-01	2026-10-26
+T cell	CL:0000084	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	885	2024-07-01	2026-10-26
+astrocyte	CL:0000127	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	23359	2024-07-01	2026-10-26
+astrocyte	CL:0000127	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	1187	2024-07-01	2026-10-26
+astrocyte of the cerebral cortex	CL:0002605	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	70867	2024-07-01	2026-10-26
+astrocyte of the cerebral cortex	CL:0002605	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	19579	2024-07-01	2026-10-26
+caudal ganglionic eminence derived GABAergic cortical interneuron	CL:4023070	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	9022	2024-07-01	2026-10-26
+caudal ganglionic eminence derived GABAergic cortical interneuron	CL:4023070	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	4198	2024-07-01	2026-10-26
+cerebral cortex endothelial cell	CL:1001602	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	2276	2024-07-01	2026-10-26
+cerebral cortex endothelial cell	CL:1001602	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	602	2024-07-01	2026-10-26
+chandelier pvalb GABAergic cortical interneuron	CL:4023036	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	1008	2024-07-01	2026-10-26
+chandelier pvalb GABAergic cortical interneuron	CL:4023036	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	14235	2024-07-01	2026-10-26
+chandelier pvalb GABAergic cortical interneuron	CL:4023036	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	6293	2024-07-01	2026-10-26
+corticothalamic-projecting glutamatergic cortical neuron	CL:4023013	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	24183	2024-07-01	2026-10-26
+corticothalamic-projecting glutamatergic cortical neuron	CL:4023013	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	30303	2024-07-01	2026-10-26
+endothelial cell	CL:0000115	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	6866	2024-07-01	2026-10-26
+endothelial cell	CL:0000115	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	70	2024-07-01	2026-10-26
+erythroid lineage cell	CL:0000764	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	239	2024-07-01	2026-10-26
+glutamatergic neuron	CL:0000679	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	21841	2024-07-01	2026-10-26
+inhibitory interneuron	CL:0000498	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	2399	2024-07-01	2026-10-26
+lamp5 GABAergic cortical interneuron	CL:4023011	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	3236	2024-07-01	2026-10-26
+lamp5 GABAergic cortical interneuron	CL:4023011	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	69499	2024-07-01	2026-10-26
+lamp5 GABAergic cortical interneuron	CL:4023011	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	28785	2024-07-01	2026-10-26
+macrophage	CL:0000235	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	760	2024-07-01	2026-10-26
+microglial cell	CL:0000129	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	7556	2024-07-01	2026-10-26
+microglial cell	CL:0000129	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	37660	2024-07-01	2026-10-26
+microglial cell	CL:0000129	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	9331	2024-07-01	2026-10-26
+myeloid cell	CL:0000763	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	81	2024-07-01	2026-10-26
+near-projecting glutamatergic cortical neuron	CL:4023012	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	21006	2024-07-01	2026-10-26
+near-projecting glutamatergic cortical neuron	CL:4023012	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	14366	2024-07-01	2026-10-26
+oligodendrocyte	CL:0000128	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	45918	2024-07-01	2026-10-26
+oligodendrocyte	CL:0000128	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	137986	2024-07-01	2026-10-26
+oligodendrocyte	CL:0000128	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	36888	2024-07-01	2026-10-26
+oligodendrocyte precursor cell	CL:0002453	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	9302	2024-07-01	2026-10-26
+oligodendrocyte precursor cell	CL:0002453	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	31947	2024-07-01	2026-10-26
+oligodendrocyte precursor cell	CL:0002453	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	11164	2024-07-01	2026-10-26
+pericyte	CL:0000669	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	4030	2024-07-01	2026-10-26
+pericyte	CL:0000669	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	32	2024-07-01	2026-10-26
+pvalb GABAergic cortical interneuron	CL:4023018	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	4949	2024-07-01	2026-10-26
+pvalb GABAergic cortical interneuron	CL:4023018	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	106272	2024-07-01	2026-10-26
+pvalb GABAergic cortical interneuron	CL:4023018	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	54611	2024-07-01	2026-10-26
+smooth muscle cell	CL:0000192	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	2106	2024-07-01	2026-10-26
+sncg GABAergic cortical interneuron	CL:4023015	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	24409	2024-07-01	2026-10-26
+sncg GABAergic cortical interneuron	CL:4023015	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	8841	2024-07-01	2026-10-26
+sst GABAergic cortical interneuron	CL:4023017	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	7087	2024-07-01	2026-10-26
+sst GABAergic cortical interneuron	CL:4023017	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	75254	2024-07-01	2026-10-26
+sst GABAergic cortical interneuron	CL:4023017	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	70882	2024-07-01	2026-10-26
+unknown	unknown	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	1985	2024-07-01	2026-10-26
+vascular leptomeningeal cell	CL:4023051	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	680	2024-07-01	2026-10-26
+vascular leptomeningeal cell	CL:4023051	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	3987	2024-07-01	2026-10-26
+vascular leptomeningeal cell	CL:4023051	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	501	2024-07-01	2026-10-26
+vip GABAergic cortical interneuron	CL:4023016	Molecular and cellular evolution of the primate dorsolateral prefrontal cortex	6047	2024-07-01	2026-10-26
+vip GABAergic cortical interneuron	CL:4023016	SEA-AD: Seattle Alzheimer’s Disease Brain Cell Atlas	104237	2024-07-01	2026-10-26
+vip GABAergic cortical interneuron	CL:4023016	Transcriptomic cytoarchitecture reveals principles of human neocortex organization	47439	2024-07-01	2026-10-26
