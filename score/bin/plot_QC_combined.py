@@ -30,7 +30,7 @@ def parse_arguments():
     parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/cell_annotation_cortex.nf/meta/gemma_genes.tsv")
     parser.add_argument('--nmads',type=int, default=5)
     parser.add_argument('--ref_keys', nargs="+", type=str, default = ["subclass","class","family"])
-    parser.add_argument('--mapping_file', type=str, default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_human.tsv")
+    parser.add_argument('--mapping_file', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv")
     #parser.add_argument('--sample_key', type=str, default="sample_id")
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()

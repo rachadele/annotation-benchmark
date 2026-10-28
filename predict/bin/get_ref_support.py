@@ -27,7 +27,7 @@ CONFIGS = {
         "census_version": "2024-07-01",
         "organ": "brain",
         "split_column": "dataset_id",
-        "relabel_path": "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_human.tsv",
+        "relabel_path": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv",
         "ref_collections": [
             "Transcriptomic cytoarchitecture reveals principles of human neocortex organization",
             "SEA-AD: Seattle Alzheimer's Disease Brain Cell Atlas",
@@ -40,13 +40,13 @@ CONFIGS = {
         "census_version": "2024-07-01",
         "organ": "brain",
         "split_column": "dataset_id",
-        "relabel_path": "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_mouse_author.tsv",
+        "relabel_path": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_mouse_author.tsv",
         "ref_collections": [
             "A taxonomy of transcriptomic cell types across the isocortex and hippocampal formation",
             "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types",
         ],
-        "author_annotations_path": "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/author_cell_annotations/2024-07-01",
-        "original_celltype_columns": "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/author_cell_annotations/2024-07-01/original_celltype_columns.tsv",
+        "author_annotations_path": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/2024-07-01",
+        "original_celltype_columns": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/2024-07-01/original_celltype_columns.tsv",
     },
 }
 
