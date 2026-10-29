@@ -1,5 +1,5 @@
 cell_type	subclass
-Exc. neuron	Glutamatergic
+Exc. neuron	Neuron
 Astro1	Astrocyte
 Microglia	Microglia
 Interneuron	GABAergic

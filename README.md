@@ -56,3 +56,7 @@ Stage 1 has no cutoff and no `use_gap`.
 
 `scripts/compare_f1_old_new.py` compares query-level F1 and accuracy of a `score/` run with the old pipeline. On the human subset `GSE180670` and `GSE211870` (88 sets per method, cutoffs 0 and 0.25, `validation/f1_old_vs_new_human/`), scVI RF and kNN scores were identical in every set. Seurat's mean macro F1 went from 0.634 to 0.651 and accuracy from 0.692 to 0.736 (31 sets higher, 15 lower, 42 identical), so extra unlabeled cells in the query did not lower Seurat's scores on average.
 
+
+## Branch split-glutamatergic-family
+
+This branch splits the mouse Glutamatergic family into cortical and hippocampal families. See `docs/glutamatergic-family-split.md` for the design and `scripts/make_split_predict_dir.py` for scoring an unsplit stage 1 run under the split.
