@@ -7,16 +7,16 @@ Inhib_5	GABAergic
 Inhib_6_SST	SST
 Inhib_7_PVALB	PVALB
 Inhib_8_PVALB	PVALB
-Ex_1_L5_6	L5/6 NP
+Ex_1_L5_6	Glutamatergic
 Ex_10_L2_4	L2/3-6 IT
-Ex_2_L5	L5 ET
+Ex_2_L5	Glutamatergic
 Ex_3_L4_5	L2/3-6 IT
-Ex_4_L_6	L6 CT
-Ex_5_L5	L5 ET
+Ex_4_L_6	Glutamatergic
+Ex_5_L5	Glutamatergic
 Ex_6_L4_6	L2/3-6 IT
 Ex_7_L4_6	L2/3-6 IT
-Ex_8_L5_6	L5/6 NP
-Ex_9_L5_6	L5/6 NP
+Ex_8_L5_6	Glutamatergic
+Ex_9_L5_6	Glutamatergic
 Astros_1	Astrocyte
 Astros_2	Astrocyte
 Astros_3	Astrocyte
@@ -25,7 +25,7 @@ Micro/Macro	Microglia
 Oligos_1	Oligodendrocyte
 Oligos_2	Oligodendrocyte
 Oligos_3	Oligodendrocyte
-OPCs_1	Oligodendrocyte
+OPCs_1	OPC
 OPCs_2	OPC
 Mix_1	unknown
 Mix_2	unknown
