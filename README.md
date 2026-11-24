@@ -63,4 +63,4 @@ This branch splits the mouse Glutamatergic family into cortical and hippocampal 
 
 ## Software environment
 
-Create the conda envs with `conda env create -f envs/scanpyenv.yml` and `conda env create -f envs/r4.3.yml`; `envs/r-packages.tsv` lists every R package version in r4.3, including those installed outside conda.
+Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-manuscript.yml` (conda-forge and bioconda only, R 4.3.3) or rebuild it exactly with `conda create -n r-manuscript --file envs/r-manuscript.lock.txt`; create the Python env with `conda env create -f envs/scanpyenv.yml`.
