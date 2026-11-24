@@ -60,3 +60,7 @@ Stage 1 has no cutoff and no `use_gap`.
 ## Branch split-glutamatergic-family
 
 This branch splits the mouse Glutamatergic family into cortical and hippocampal families. See `docs/glutamatergic-family-split.md` for the design and `scripts/make_split_predict_dir.py` for scoring an unsplit stage 1 run under the split.
+
+## Software environment
+
+Create the conda envs with `conda env create -f envs/scanpyenv.yml` and `conda env create -f envs/r4.3.yml`; `envs/r-packages.tsv` lists every R package version in r4.3, including those installed outside conda.
