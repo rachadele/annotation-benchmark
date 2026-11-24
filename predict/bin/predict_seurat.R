@@ -5,7 +5,6 @@ library(Seurat)
 library(dplyr)
 library(gplots)
 library(argparse)
-library(cellxgene.census)
 library(data.tree)
 set.seed(123)
 
