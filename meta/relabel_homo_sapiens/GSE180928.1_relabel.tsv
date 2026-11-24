@@ -21,15 +21,15 @@ N_inh5_NPY	GABAergic
 N_inh6	GABAergic
 N_inh7	GABAergic
 N_inh8_D1	GABAergic
-Glut_CTGF	Glutamatergic
+Glut_CTGF	L6b
 Glut_CUX2	L2/3-6 IT
 Glut_EYA1	Glutamatergic
 Glut_GUCY1B3	Glutamatergic
 Glut_HTR2C	Glutamatergic
 Glut_NWD2	Glutamatergic
 Glut_RORB	L2/3-6 IT
-Glut_SEMA3E	L5 ET
-Glut_THEMIS	L5 ET
+Glut_SEMA3E	Glutamatergic
+Glut_THEMIS	L2/3-6 IT
 N_ex5	Glutamatergic
 Astro_1	Astrocyte
 Astro_2	Astrocyte
