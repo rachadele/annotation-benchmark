@@ -1,18 +1,21 @@
 #!/usr/bin/env python
 """Per cell type change in Seurat F1, old vs new run (human subset, ref_500, cutoff 0).
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_f1_by_celltype.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_f1_by_celltype.py
 Reads label_transfer_metrics/*.summary.scores.tsv.gz of both runs, pairs (query, reference, label) rows with support > 0;
 writes validation/f1_old_vs_new_human/f1_by_celltype_<key>.{tsv,png}."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import argparse, glob
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-root = "/cosmos/data/nextflow-eval-pipeline/results"
+root = repo_paths.get("NF_RESULTS")
 new = f"{root}/human_unlabeled_subset/gap_false/ref_500/cutoff_0"
 old = f"{root}/knn-and-ma-et-al/2024-07-01/homo_sapiens/100/dataset_id/SCT/gap_false/ref_500/cutoff_0"
-out = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/f1_old_vs_new_human"
+out = str(repo_paths.REPO_ROOT / "validation/f1_old_vs_new_human")
 ap = argparse.ArgumentParser()
 ap.add_argument("--key", default="subclass", help="annotation level: subclass, class, family or global")
 args = ap.parse_args()

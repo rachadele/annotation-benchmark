@@ -1,6 +1,6 @@
 process MULTIQC {
     label 'process_medium'
-    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    conda "${params.conda_envs}/scanpyenv"
     publishDir "${params.outdir}/cutoff_${cutoff}/${method}/${study_name}/${ref_name}", mode: 'copy', pattern: "**multiqc_report.html"
 
     input:

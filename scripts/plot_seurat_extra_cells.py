@@ -1,14 +1,17 @@
 #!/usr/bin/env python
 """Scatter of Seurat top probability per cell, 100 labeled cells only (old cell set) vs all 140 cells (new run).
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_seurat_extra_cells.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_seurat_extra_cells.py
 Reads the output of test_seurat_extra_cells.sh; writes validation/seurat_extra_cells_test/seurat_extra_cells.png."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import glob
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-out = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/seurat_extra_cells_test"
+out = str(repo_paths.REPO_ROOT / "validation/seurat_extra_cells_test")
 
 
 def top(v):

@@ -64,3 +64,7 @@ This branch splits the mouse Glutamatergic family into cortical and hippocampal 
 ## Software environment
 
 Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-manuscript.yml` (conda-forge and bioconda only, R 4.3.3) or rebuild it exactly with `conda create -n r-manuscript --file envs/r-manuscript.lock.txt`; create the Python env with `conda env create -f envs/scanpyenv.yml`.
+
+## Paths
+
+We moved site-specific paths into one file, `config/paths.env` (workspace, Nextflow results and work roots, conda env directory, sc-annotation-pipeline checkout). An environment variable with the same name overrides each value. Python reads them through `lib/repo_paths.py`, R through `lib/repo_paths.R` and shell scripts through `config/load_paths.sh`. Paths inside this repo resolve from the repo root. The Nextflow pipelines took the same values as params with defaults (`conda_envs`, `nf_root`, `nf_work`). The defaults point to the locations used so far, so runs behaved as before.

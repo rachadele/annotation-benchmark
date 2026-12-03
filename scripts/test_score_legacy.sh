@@ -3,10 +3,11 @@
 # and compare with the old single-pipeline outputs. Run inside tmux; the log goes to logs/.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
+source config/load_paths.sh
 mkdir -p logs
 exec > >(tee logs/test_score_legacy.log) 2>&1
-py=/home/rschwartz/anaconda3/envs/scanpyenv/bin/python
-base=/cosmos/data/nextflow-eval-pipeline
+py=$CONDA_ENVS/scanpyenv/bin/python
+base=$NF_ROOT
 old=$base/results/census-map-fixes_with_unlabeled_test/mus_musculus/ratio_native/ref_500
 pred=$base/predictions/legacy_census-map-fixes_with_unlabeled/mus_musculus/ratio_native/ref_500
 if [ ! -d "$pred/predictions" ]; then

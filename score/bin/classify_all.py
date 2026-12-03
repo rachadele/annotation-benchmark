@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import scvi
 from utils import *
+import repo_paths
 import argparse
 import yaml
 
@@ -21,7 +22,7 @@ def parse_arguments():
     parser.add_argument('--cutoff', type=float, default=None, help="Single cutoff (same as --cutoffs with one value)")
     parser.add_argument('--cutoffs', type=float, nargs='+', default=[0], help="Cutoffs to score; probabilities are loaded once and each cutoff is written to cutoff_<value>/")
     parser.add_argument('--probs', type=str, required=True)
-    parser.add_argument('--mapping_file', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv")
+    parser.add_argument('--mapping_file', type=str, default=str(repo_paths.REPO_ROOT / "meta/census_map_human.tsv"))
     parser.add_argument('--ref_region_mapping', type=str, default="")
     parser.add_argument('--study_name', type=str, default="GSE152715.2")
     parser.add_argument('--ref_counts', type=str, default=None, help="TSV with ref label counts per key (columns: key, label, ref_support)")

@@ -1,6 +1,6 @@
 process CLASSIFY_ALL {
     label 'process_low'
-    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    conda "${params.conda_envs}/scanpyenv"
     publishDir "${params.outdir}/${method}/${study_name}/${ref_name}/${query_name}", pattern: "**tsv.gz", mode: 'copy'
     publishDir "${params.outdir}/${method}/${study_name}/${ref_name}/${query_name}", pattern: "confusion/", mode: 'move'
 

@@ -1,7 +1,10 @@
 #!/usr/bin/env python
 """Bar figure of Seurat accuracy and F1 (subclass level, cutoff 0) on the same 100 labeled cells, scored with and without 40 extra unlabeled cells.
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_seurat_extra_cells_f1.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_seurat_extra_cells_f1.py
 Reads the output of test_seurat_extra_cells.sh; writes validation/seurat_extra_cells_test/seurat_extra_cells_f1.{png,tsv}."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import glob
 import pandas as pd
 import matplotlib
@@ -9,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import f1_score, accuracy_score
 
-out = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/seurat_extra_cells_test"
+out = str(repo_paths.REPO_ROOT / "validation/seurat_extra_cells_test")
 
 
 def load(v):

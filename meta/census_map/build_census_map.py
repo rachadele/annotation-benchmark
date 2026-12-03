@@ -10,6 +10,9 @@ output differs from the existing map."""
 import argparse
 import hashlib
 import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "lib"))
+import repo_paths
 import pandas as pd
 
 
@@ -18,7 +21,7 @@ def main():
     p.add_argument("--rules", default="cell_type_rules_human.tsv")
     p.add_argument("--hierarchy", default="subclass_hierarchy_human.tsv")
     p.add_argument("--census_terms", default="census_terms_homo_sapiens_2024-07-01.tsv")
-    p.add_argument("--rename", default="/space/grp/Pipelines/sc-annotation-pipeline/assets/rename_cells_homo_sapiens.tsv")
+    p.add_argument("--rename", default=os.path.join(repo_paths.get("SC_PIPELINE"), "assets/rename_cells_homo_sapiens.tsv"))
     p.add_argument("--out", default="../census_map_human.tsv")
     p.add_argument("--check", action="store_true", help="compare with --out instead of writing it")
     a = p.parse_args()

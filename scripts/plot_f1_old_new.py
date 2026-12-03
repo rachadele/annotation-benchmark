@@ -1,8 +1,11 @@
 #!/usr/bin/env python
 """Figure of old vs new F1 for the human sets re-run in score/. Left: per-set macro F1, old vs new, Seurat (orange) and scVI (blue, on the diagonal).
 Right: mean of each metric, old vs new, Seurat. Cutoff 0.
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_f1_old_new.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_f1_old_new.py
 Reads validation/f1_old_vs_new_human/f1_old_vs_new.tsv (from compare_f1_old_new.py); writes f1_old_vs_new.png beside it."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import argparse
 import pandas as pd
 import matplotlib
@@ -10,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--dir", default="/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/f1_old_vs_new_human")
+ap.add_argument("--dir", default=str(repo_paths.REPO_ROOT / "validation/f1_old_vs_new_human"))
 ap.add_argument("--organism", default="human")
 ap.add_argument("--studies", default="GSE180670 and GSE211870")
 args = ap.parse_args()

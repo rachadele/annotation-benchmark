@@ -1,6 +1,6 @@
 process PREDICT_SEURAT {
     label 'process_high'
-    conda '/home/rschwartz/anaconda3/envs/r4.3'
+    conda "${params.conda_envs}/r4.3"
     // Stage 1 output: predictions/seurat/<study>/<ref>/<query>/{<query>.obs.relabel.tsv, probs.tsv.gz}
     publishDir "${params.outdir}/predictions", mode: 'copy', saveAs: { fn ->
         def q = fn.contains('.obs.relabel.tsv') ? fn.split('\\.obs.relabel.tsv')[0] : QueryName.fromProcessed(query_path.getName().toString())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Build a stage 1 predict dir from a finished run of the old single pipeline, so ../score can be tested or rerun on it.
 
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/legacy_predict_dir.py --run <old cutoff dir> --dest <new predict dir>
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/legacy_predict_dir.py --run <old cutoff dir> --dest <new predict dir>
 Each CLASSIFY_ALL task of the old run (listed in <run>/trace.txt) still has its inputs in the work dir: the
 query obs.relabel.tsv, the probabilities, ref_counts and ref_region.yaml. They are copied to
 <dest>/predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv,probs.tsv.gz}, <dest>/ref_counts/<ref>.ref_counts.tsv
@@ -9,11 +9,14 @@ and <dest>/ref_region.yaml.
 The raw query h5ads (MAP_QUERY outputs) are symlinked to <dest>/queries/. Writes <dest>/legacy_manifest.json with the
 source run, the work dirs read and sha256 of every probabilities file.
 """
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import argparse, glob, hashlib, json, os, re, shutil, datetime
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--run", required=True, help="old run output dir (holds trace.txt)")
-ap.add_argument("--work", default="/cosmos/data/nextflow-eval-pipeline-work/census-map-fixes")
+ap.add_argument("--work", default=_os.path.join(repo_paths.get("NF_WORK"), "census-map-fixes"))
 ap.add_argument("--dest", required=True)
 args = ap.parse_args()
 

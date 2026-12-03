@@ -9,6 +9,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import argparse
 from utils import *
+import repo_paths
+WS = repo_paths.get("WORKSPACE")
 from PIL import Image
 import io
 import math
@@ -20,17 +22,17 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description="Classify cells given 1 ref and 1 query")
     parser.add_argument('--study_name', type=str, default="PTSDBrainomics", help='Name of the study')
     parser.add_argument('--organism', type=str, default='homo_sapiens', help='Organism name (e.g., homo_sapiens)')
-    parser.add_argument('--predicted_meta_files', type=str, nargs="+", default = ["/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203506/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203506_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv",
-                                                                         "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203507/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203507_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv",
-                                                                         "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203508/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203508_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv"])
-    parser.add_argument('--query_paths', type=str, nargs="+", default=["/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203506.h5ad",
-                                                                                "/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203507.h5ad",
-                                                                                "/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203508.h5ad"])
-    parser.add_argument('--markers_file', type=str, default="/space/grp/rschwartz/rschwartz/cell_annotation_cortex.nf/meta/cell_type_markers.tsv")
-    parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/cell_annotation_cortex.nf/meta/gemma_genes.tsv")
+    parser.add_argument('--predicted_meta_files', type=str, nargs="+", default = [f"{WS}/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203506/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203506_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv",
+                                                                         f"{WS}/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203507/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203507_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv",
+                                                                         f"{WS}/nextflow_eval_pipeline/homo_sapiens/sample/SCT/ref_50_query_null_cutoff_0_refsplit_dataset_id/scvi/PTSDBrainomics_1203508/Dissection_Angular_gyrus_AnG/predicted_meta/PTSDBrainomics_1203508_Dissection_Angular_gyrus_AnG.predictions.0.0.tsv"])
+    parser.add_argument('--query_paths', type=str, nargs="+", default=[f"{WS}/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203506.h5ad",
+                                                                                f"{WS}/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203507.h5ad",
+                                                                                f"{WS}/evaluation_data_wrangling/pipeline_queries_hsap/sample_subsets/PTSDBrainomics_1203508.h5ad"])
+    parser.add_argument('--markers_file', type=str, default=f"{WS}/cell_annotation_cortex.nf/meta/cell_type_markers.tsv")
+    parser.add_argument('--gene_mapping', type=str, default=f"{WS}/cell_annotation_cortex.nf/meta/gemma_genes.tsv")
     parser.add_argument('--nmads',type=int, default=5)
     parser.add_argument('--ref_keys', nargs="+", type=str, default = ["subclass","class","family"])
-    parser.add_argument('--mapping_file', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv")
+    parser.add_argument('--mapping_file', type=str, default=str(repo_paths.REPO_ROOT / "meta/census_map_human.tsv"))
     #parser.add_argument('--sample_key', type=str, default="sample_id")
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()

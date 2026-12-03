@@ -1,13 +1,16 @@
 #!/usr/bin/env python
 """Old vs new F1 for human and mouse on one figure, one column per organism (cutoff 0).
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_f1_old_new_both.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_f1_old_new_both.py
 Reads validation/f1_old_vs_new_{human,mouse}/f1_old_vs_new.tsv (from compare_f1_old_new.py); writes validation/f1_old_vs_new_both_organisms.png."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-root = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation"
+root = str(repo_paths.REPO_ROOT / "validation")
 orgs = [("Human (GSE180670, GSE211870)", "human"), ("Mouse (7 studies)", "mouse")]
 mets = ["macro_f1", "weighted_f1", "micro_f1", "overall_accuracy"]
 fig, axes = plt.subplots(2, 2, figsize=(11, 9.6))

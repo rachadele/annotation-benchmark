@@ -11,6 +11,7 @@ import anndata as ad
 from unittest.mock import patch, MagicMock, call
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
+REPO_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 from utils import subsample_cells, extract_ref, split_refs, get_census, CELL_COLUMNS
 
 REF_KEYS = ["subclass", "class", "family"]
@@ -186,8 +187,8 @@ class TestExtractRef:
         from utils import get_original_celltypes
         census_version = "2025-01-30"
         original_celltypes = get_original_celltypes(
-            columns_file=f"/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/{census_version}/original_celltype_columns.tsv",
-            author_annotations_path=f"/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/{census_version}",
+            columns_file=f"{REPO_ROOT}/meta/author_cell_annotations/{census_version}/original_celltype_columns.tsv",
+            author_annotations_path=f"{REPO_ROOT}/meta/author_cell_annotations/{census_version}",
         )
         mock_adata = self._mock_adata(obs)
         with patch("utils.cellxgene_census.get_anndata", return_value=mock_adata), \

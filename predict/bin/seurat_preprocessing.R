@@ -1,11 +1,13 @@
 
 library(Seurat)
 library(reticulate)
-use_condaenv("/home/rschwartz/anaconda3/envs/r4.3/")
+.script_dir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
+source(file.path(.script_dir, "..", "..", "lib", "repo_paths.R"))
+use_condaenv(file.path(repo_path("CONDA_ENVS"), "r4.3"))
 library(sceasy)
 library(argparse)
 library(tidyr)
-source("/space/grp/rschwartz/rschwartz/annotation-benchmark/predict/bin/seurat_functions.R")
+source(file.path(.script_dir, "seurat_functions.R"))
 options(future.globals.maxSize = 5 * 1024^3)  # 5 GB
 
 parser = argparse::ArgumentParser(description = "Convert H5AD to H5Seurat.")

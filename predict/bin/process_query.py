@@ -7,6 +7,7 @@ import pandas as pd
 import anndata as ad
 import scvi
 from utils import *
+import repo_paths
 import argparse
 
 # Function to parse command line arguments
@@ -14,15 +15,15 @@ def parse_arguments():
   parser = argparse.ArgumentParser(description="Download model file based on organism, census version, and tree file.")
   parser.add_argument('--model_path', type=str, required=True, help='Path to the scvi model file')
   parser.add_argument('--subsample_query', type=int, help='Number of cells to subsample from the query')
-  parser.add_argument('--relabel_path', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/relabel_mus_musculus/GSE247339.2_relabel.tsv")
+  parser.add_argument('--relabel_path', type=str, default=str(repo_paths.REPO_ROOT / "meta/relabel_mus_musculus/GSE247339.2_relabel.tsv"))
   parser.add_argument('--mapping_file', type=str, default = None)
-  parser.add_argument('--query_path', type=str, default="/space/grp/rschwartz/rschwartz/get_gemma_data.nf/study_names_mouse.txt_author_true_process_samples_true/h5ad/GSE247339.2/GSE247339.2_1051970_GSM7887408.h5ad")
+  parser.add_argument('--query_path', type=str, default=f"{repo_paths.get('WORKSPACE')}/get_gemma_data.nf/study_names_mouse.txt_author_true_process_samples_true/h5ad/GSE247339.2/GSE247339.2_1051970_GSM7887408.h5ad")
   parser.add_argument('--batch_key', type=str, default="sample")
   parser.add_argument('--join_key', type=str, default=None)
   parser.add_argument('--ref_keys', type=str, nargs='+', default=["subclass", "class", "family", "global"])
   parser.add_argument('--remove_unknown', action='store_true', help='Remove cells with unknown labels')
   parser.add_argument('--nmads', type=int, default=5, help='Number of median absolute deviations for outlier detection')
-  parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/assets/gemma_genes.tsv", help='Path to the gene mapping file')
+  parser.add_argument('--gene_mapping', type=str, default=str(repo_paths.REPO_ROOT / "assets/gemma_genes.tsv"), help='Path to the gene mapping file')
   parser.add_argument('--seed', type=int, default=42)
    
   if __name__ == "__main__":

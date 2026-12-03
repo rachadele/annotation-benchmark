@@ -6,6 +6,7 @@ import os
 import scanpy as sc
 import pandas as pd
 import utils
+import repo_paths
 from utils import *
 import argparse
 import yaml
@@ -18,7 +19,7 @@ def parse_arguments():
     parser.add_argument('--organ', type=str, default='brain', help='Organ/tissue name (e.g., brain)')
     parser.add_argument('--census_version', type=str, default='2025-01-30', help='Census version (e.g., 2024-07-01)')
     parser.add_argument('--subsample_ref', type=int, default=50)
-    parser.add_argument('--relabel_path', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_human.tsv")
+    parser.add_argument('--relabel_path', type=str, default=str(repo_paths.REPO_ROOT / "meta/census_map_human.tsv"))
     parser.add_argument('--ref_collections', type=str, nargs = '+', default = [
         "Molecular and cellular evolution of the primate dorsolateral prefrontal cortex"
     ]) 

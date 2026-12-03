@@ -1,6 +1,6 @@
 process MAP_QUERY {
     label 'process_high'
-    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    conda "${params.conda_envs}/scanpyenv"
     publishDir "${params.outdir}/queries", mode: 'symlink', pattern: "*_raw.h5ad"   // symlinks into work/ for inspection only, not read by stage 2
 
     input:

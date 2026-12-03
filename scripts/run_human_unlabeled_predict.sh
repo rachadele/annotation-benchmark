@@ -7,15 +7,16 @@
 # cells are subsampled to --subsample_query). Everything goes to cosmos. Run inside tmux; the log goes to logs/.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
+source config/load_paths.sh
 mkdir -p logs
 exec > >(tee logs/run_human_unlabeled_predict.log) 2>&1
 
-py=/home/rschwartz/anaconda3/envs/scanpyenv/bin/python
+py=$CONDA_ENVS/scanpyenv/bin/python
 studies="GSE180670 GSE211870 GSE157827 GSE237718 Ling-2024"
 subsample_ref=500
 subsample_query=100
-base=/cosmos/data/nextflow-eval-pipeline
-src=/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples
+base=$NF_ROOT
+src=$WORKSPACE/get_gemma_data.nf/all_homo_sapiens_samples
 queries_dir=$base/unlabeled_queries/human_ratio_native
 pred=$base/predictions/human_unlabeled_ratio_native/ref_$subsample_ref
 

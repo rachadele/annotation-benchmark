@@ -1,6 +1,6 @@
 process SCVI_PREDICT {
     label 'process_medium'
-    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    conda "${params.conda_envs}/scanpyenv"
     // Stage 1 output: predictions/<method>/<study>/<ref>/<query>/{<query>.obs.relabel.tsv, probs.tsv.gz}
     publishDir "${params.outdir}/predictions", mode: 'copy', saveAs: { fn ->
         def q = fn.contains('.obs.relabel.tsv') ? fn.split('\\.obs.relabel.tsv')[0] : QueryName.fromProcessed(query_path.getName().toString())

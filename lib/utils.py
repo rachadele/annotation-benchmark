@@ -8,6 +8,9 @@ import cellxgene_census
 import cellxgene_census.experimental
 import os
 import anndata as ad
+import sys
+sys.path.append(os.path.dirname(os.path.realpath(__file__)))  # lib/, for repo_paths
+import repo_paths
 import scvi
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -186,7 +189,7 @@ def split_refs(obs, split_column, census, organism, dataset_info, subsample=500,
     return refs
 
 
-DEFAULT_AUTHOR_ANNOTATIONS_DIR = "/space/grp/rschwartz/rschwartz/eval-references/meta/author_cell_annotations/2025-01-30"
+DEFAULT_AUTHOR_ANNOTATIONS_DIR = os.path.join(repo_paths.get("WORKSPACE"), "eval-references/meta/author_cell_annotations/2025-01-30")
 
 
 def get_original_celltypes(columns_file=None, author_annotations_path=None):

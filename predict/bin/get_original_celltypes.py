@@ -3,6 +3,7 @@
 import os
 import scanpy as sc
 import cellxgene_census
+import repo_paths
 from utils import *
 import argparse
 
@@ -22,7 +23,7 @@ def parse_arguments():
         "Molecular and spatial signatures of mouse brain aging at single-cell resolution"
     ])
     parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--outdir', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/")
+    parser.add_argument('--outdir', type=str, default=os.path.join(repo_paths.REPO_ROOT, "meta/author_cell_annotations", ""))
     parser.add_argument('--organ', type=str, default="brain")
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()
@@ -70,7 +71,7 @@ def main():
     cellxgene_obs_filtered = cellxgene_obs[cellxgene_obs['collection_name'].isin(ref_collections)] 
 
     # write to table
-    cellxgene_obs_filtered.to_csv(os.path.join("/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_info",census_version, "cellxgene_obs_filtered.tsv"), sep="\t", index=False)
+    cellxgene_obs_filtered.to_csv(os.path.join(str(repo_paths.REPO_ROOT / "meta/census_info"),census_version, "cellxgene_obs_filtered.tsv"), sep="\t", index=False)
     
     organism_name_mapping = {
         "homo_sapiens": "Homo sapiens",

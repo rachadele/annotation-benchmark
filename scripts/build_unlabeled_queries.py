@@ -14,9 +14,12 @@ is included now that its Gemma labels are fixed locally. It is a CD31-selected
 endothelial study, so its unlabeled cells are not QC rejects like the others.
 
 The source dir is only read. Run with the scanpyenv python:
-    /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/build_unlabeled_queries.py
+    $CONDA_ENVS/scanpyenv/bin/python scripts/build_unlabeled_queries.py
 """
 
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import argparse
 import datetime
 import gzip
@@ -30,7 +33,7 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 
-GEMMA = "/space/grp/rschwartz/rschwartz/get_gemma_data.nf"
+GEMMA = _os.path.join(repo_paths.get("WORKSPACE"), "get_gemma_data.nf")
 EXCLUDED_STUDIES = set()
 DEFAULT_STUDIES = ["GSE124952", "GSE181021.2", "GSE185454", "GSE199460.2", "GSE214244.1", "GSE247339.1", "GSE247339.2"]
 

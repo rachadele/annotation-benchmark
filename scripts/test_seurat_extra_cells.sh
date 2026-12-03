@@ -8,15 +8,16 @@
 # Then: scanpyenv python scripts/compare_seurat_extra_cells.py
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
+source config/load_paths.sh
 root=$PWD
-base=/cosmos/data/nextflow-eval-pipeline
-src=$base/../nextflow-eval-pipeline-work/annotation-benchmark/predict/f2/e0960d14ba3d79ab830014d3dbe34f
+base=$NF_ROOT
+src=$NF_WORK/annotation-benchmark/predict/f2/e0960d14ba3d79ab830014d3dbe34f
 q=GSE180670_1036082_GSM5467450
 ref=$base/results/cache/refs_seurat/knn-and-ma-et-al/homo_sapiens/2024-07-01/brain/dataset_id/sub_500/SCT/dims_50/feat_2000/batch_true/Dissection_Angular_gyrus_AnG.rds
 out=$root/validation/seurat_extra_cells_test
 mkdir -p "$out"/{all,labeled}
-source "$(conda info --json | awk '/conda_prefix/ { gsub(/"|,/, "", $2); print $2 }')/bin/activate" /home/rschwartz/anaconda3/envs/r4.3
-py=/home/rschwartz/anaconda3/envs/scanpyenv/bin/python
+source "$(conda info --json | awk '/conda_prefix/ { gsub(/"|,/, "", $2); print $2 }')/bin/activate" "$CONDA_ENVS/r4.3"
+py=$CONDA_ENVS/scanpyenv/bin/python
 
 cp "$src/${q}_processed.h5ad" "$out/all/"
 $py - <<E

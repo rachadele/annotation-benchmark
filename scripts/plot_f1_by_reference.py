@@ -1,13 +1,16 @@
 #!/usr/bin/env python
 """Seurat macro F1 old vs new run, per reference (human subset, ref_500, cutoff 0).
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/plot_f1_by_reference.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/plot_f1_by_reference.py
 Reads validation/f1_old_vs_new_human/f1_old_vs_new.tsv; writes f1_by_reference.{tsv,png} beside it."""
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-d = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/f1_old_vs_new_human"
+d = str(repo_paths.REPO_ROOT / "validation/f1_old_vs_new_human")
 df = pd.read_csv(f"{d}/f1_old_vs_new.tsv", sep="\t")
 df = df[(df.cutoff.astype(float) == 0.0) & (df.method == "seurat") & df.in_new & df.in_old].copy()
 df["diff"] = df.macro_f1_new - df.macro_f1_old

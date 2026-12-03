@@ -1,17 +1,20 @@
 #!/usr/bin/env python
 """Read the output of test_seurat_extra_cells.sh and compare top probabilities per cell (joined on cell_id).
 
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/compare_seurat_extra_cells.py
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/compare_seurat_extra_cells.py
 Compares (a) the rerun on all 140 cells with the human unlabeled run, (b) the rerun on the 100 labeled cells with the old
 knn-and-ma-et-al run, (c) the two reruns with each other on the shared cells. Writes validation/seurat_extra_cells_test/result.json.
 """
+import os as _os, sys as _sys
+_sys.path.append(_os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "..", "lib"))
+import repo_paths
 import glob, json
 import pandas as pd
 
 q = "GSE180670_1036082_GSM5467450"
 ref = "Dissection_Angular_gyrus_AnG"
-base = "/cosmos/data/nextflow-eval-pipeline"
-out = "/space/grp/rschwartz/rschwartz/annotation-benchmark/validation/seurat_extra_cells_test"
+base = repo_paths.get("NF_ROOT")
+out = str(repo_paths.REPO_ROOT / "validation/seurat_extra_cells_test")
 
 
 def rerun(v):

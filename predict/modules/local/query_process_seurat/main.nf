@@ -1,6 +1,6 @@
 process QUERY_PROCESS_SEURAT {
     label 'process_medium'
-    conda '/home/rschwartz/anaconda3/envs/r4.3'
+    conda "${params.conda_envs}/r4.3"
 
     input:
     path h5ad_file

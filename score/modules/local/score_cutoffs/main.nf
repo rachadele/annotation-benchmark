@@ -2,7 +2,7 @@ process SCORE_CUTOFFS {
     // One task per method/reference/query: loads the stage 1 probabilities once, then classifies, scores and plots confusion
     // matrices at every cutoff. Output layout matches one run per cutoff: <outdir>/cutoff_<c>/<method>/<study>/<ref>/<query>/...
     label 'process_low'
-    conda '/home/rschwartz/anaconda3/envs/scanpyenv'
+    conda "${params.conda_envs}/scanpyenv"
     publishDir "${params.outdir}", pattern: "cutoff_*/**tsv.gz", mode: 'copy',
         saveAs: { fn -> def p = fn.tokenize('/'); "${p[0]}/${method}/${study_name}/${ref_name}/${query_name}/" + p[1..-1].join('/') }
     publishDir "${params.outdir}", pattern: "cutoff_*/confusion", mode: 'move',
