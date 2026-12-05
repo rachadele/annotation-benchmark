@@ -75,8 +75,8 @@ workflow {
 
     processed_queries_adata = MAP_QUERY.out.processed_query_adata
 
-    // Run SCVI pipeline
-    SCVI_PIPELINE(
+    // Run SCVI pipeline (skipped with --skip_scvi, for targeted Seurat reruns)
+    if (!params.skip_scvi) SCVI_PIPELINE(
         processed_queries_adata,
         PREPARE_REFERENCES.out.ref_paths_adata,
         params.ref_keys.join(' '),
@@ -85,9 +85,13 @@ workflow {
     )
 
     // Run Seurat pipeline
+    // --only_refs a,b restricts Seurat to the named references (file stem of the .rds)
+    def only_refs = params.only_refs ? params.only_refs.toString().tokenize(',') : null
+    ref_paths_seurat = PREPARE_REFERENCES.out.ref_paths_seurat
+        .filter { only_refs == null || it.getName().replace('.rds', '') in only_refs }
     SEURAT_PIPELINE(
         processed_queries_adata,
-        PREPARE_REFERENCES.out.ref_paths_seurat,
+        ref_paths_seurat,
         params.ref_keys.join(' '),
         PREPARE_REFERENCES.out.ref_region_mapping,
         PREPARE_REFERENCES.out.ref_counts
