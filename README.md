@@ -68,3 +68,7 @@ Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-
 ## Paths
 
 We moved site-specific paths into one file, `config/paths.env` (workspace, Nextflow results and work roots, conda env directory, sc-annotation-pipeline checkout). An environment variable with the same name overrides each value. Python reads them through `lib/repo_paths.py`, R through `lib/repo_paths.R` and shell scripts through `config/load_paths.sh`. Paths inside this repo resolve from the repo root. The Nextflow pipelines took the same values as params with defaults (`conda_envs`, `nf_root`, `nf_work`). The defaults point to the locations used so far, so runs behaved as before.
+
+## Manuscript outputs, license and citation
+
+This repository drew no manuscript figure itself. Its predictions and scores fed evaluation_summary.nf (Figure 2, Tables S1 to S4) and benchmark-post-hoc (Figures 3, S3 and S5 to S9). The configs call the R env `r4.3`; build it from `envs/r-manuscript.yml` with `conda env create -p $CONDA_ENVS/r4.3 -f envs/r-manuscript.yml`. Nextflow reads conda environments from `CONDA_ENVS` (default `$HOME/anaconda3/envs`), so create each env from `envs/` under that directory with the name the configs use. The code is released under the Apache License 2.0 (`LICENSE`); cite it with `CITATION.cff`.
