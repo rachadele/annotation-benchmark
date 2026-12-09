@@ -842,12 +842,60 @@ def get_lm(query, nmads=5, scale="normal"):
     }
     
      
+# chrM genes per organism (Ensembl ID, nomenclature symbol, NCBI ID, Gemma symbol), copied from
+# sc-annotation-pipeline assets/ (built by its bin/make_mito_gene_lists.py; provenance in *.source.json)
+MITO_GENE_FILES = [str(repo_paths.REPO_ROOT / "assets" / f"mito_genes_{org}.tsv") for org in ("hs", "mm")]
+ENSEMBL_GENE_RE = r"^ENS[A-Z]*G\d{11}$"
+ENSEMBL_ID_COLUMNS = ("ensembl_id", "gene_id", "gene_ids", "feature_id")
+
+
+def get_ensembl_ids(var):
+    """Ensembl gene ids aligned to var (version suffix stripped), from var_names or an id column; None if absent."""
+    candidates = [pd.Series(var.index, index=var.index)]
+    candidates += [var[c] for c in ENSEMBL_ID_COLUMNS if c in var.columns]
+    for ids in candidates:
+        ids = ids.astype(str).str.replace(r"\.\d+$", "", regex=True)
+        if ids.str.match(ENSEMBL_GENE_RE).mean() > 0.5:
+            return ids
+    return None
+
+
+def load_mito_genes(paths=MITO_GENE_FILES):
+    return pd.concat([pd.read_csv(p, sep="\t", dtype=str) for p in paths])
+
+
+def flag_mito_genes(var, mito_genes=None):
+    """
+    Boolean mask of mitochondrially encoded (chrM) genes in var, and the rule used.
+
+    Matches Ensembl ids against assets/mito_genes_{hs,mm}.tsv. NCBI's main symbol for these genes is the
+    bare name (COX1, ND4), which Gemma imports, so a name prefix rule finds no chrM gene on Gemma queries
+    and many nuclear genes (MTOR, MTHFR, ...). Without Ensembl ids, feature_name is matched against the
+    listed symbols and Gemma symbols; the MT-/mt- prefix is the last resort.
+    """
+    genes = load_mito_genes() if mito_genes is None else mito_genes
+    ids = get_ensembl_ids(var)
+    if ids is not None:
+        mask = ids.isin(set(genes["ensembl_id"])).values
+        rule = "ensembl_id"
+    else:
+        names = var["feature_name"].astype(str) if "feature_name" in var.columns else pd.Series(var.index.astype(str), index=var.index)
+        mask = names.isin(set(genes["symbol"]) | set(genes["gemma_symbol"])).values
+        rule = "feature_name in chrM symbol list (no Ensembl ids in var)"
+        if mask.sum() == 0:
+            mask = names.str.match(r"^(MT|mt)-").values
+            rule = "feature_name prefix MT-/mt- (no Ensembl ids or listed symbols in var)"
+    print(f"mito genes: rule={rule}, n_matched={int(mask.sum())}")
+    if mask.sum() == 0:
+        print("WARNING: no mitochondrial genes matched; pct_counts_mito will be 0 for every cell")
+    return pd.Series(mask, index=var.index), rule
+
+
 def get_qc_metrics(query, nmads):
-    query.var["mito"] = query.var["feature_name"].str.startswith(("MT", "mt", "Mt"))
+    query.var["mito"], query.uns["mito_rule"] = flag_mito_genes(query.var)
     query.var["ribo"] = query.var["feature_name"].str.startswith(("RP", "Rp", "rp"))
     query.var["hb"] = query.var["feature_name"].str.startswith(("HB", "Hb","hb"))
     # fill NaN values with False
-    query.var["mito"].fillna(False, inplace=True)
     query.var["ribo"].fillna(False, inplace=True)
     query.var["hb"].fillna(False, inplace=True) 
 
