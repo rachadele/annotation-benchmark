@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Compare query-level F1 and accuracy of a new score/ run with the old pipeline, set by set.
 
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/compare_f1_old_new.py \
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/compare_f1_old_new.py \
         --new <new results .../ref_500> --old <old results .../ref_500> --cutoffs 0 0.25 --out <dir>
 For each cutoff and each <method>/<study>/<ref>/<query> present in both, reads the query-level columns macro_f1,
 weighted_f1, micro_f1 and overall_accuracy (repeated on every row) from label_transfer_metrics/*.summary.scores.tsv.gz.

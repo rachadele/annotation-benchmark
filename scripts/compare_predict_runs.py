@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Check stage 1 (predict/) against the old pipeline on the queries that were re-run.
 
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/compare_predict_runs.py \
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/compare_predict_runs.py \
         --new <predict outdir> --old <old cutoff_0 dir> --out <dir>
 
 The new run keeps per-cell probabilities (predictions/<method>/<study>/<ref>/<query>/probs.tsv.gz, rows aligned with

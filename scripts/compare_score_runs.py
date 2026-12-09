@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Compare the tables of two scoring outputs file by file (decompressed content; per-label metrics matched by key and label, tolerance 1e-9).
 
-Run: /home/rschwartz/anaconda3/envs/scanpyenv/bin/python scripts/compare_score_runs.py --new <cutoff_X dir> --old <cutoff_X dir>
+Run: $CONDA_ENVS/scanpyenv/bin/python scripts/compare_score_runs.py --new <cutoff_X dir> --old <cutoff_X dir>
 Walks <old> for *.tsv.gz under label_transfer_metrics/, predicted_meta/ and unlabeled_qc/, loads the same relative path in
 <new> and reports files missing on either side and files whose content differs.
 """
