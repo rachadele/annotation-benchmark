@@ -23,8 +23,11 @@ Site paths live in `config/paths.env` (workspace, Nextflow results and work root
 
 ## Data
 
-Sample metadata (per-sample disease, sex, age and similar) and per-sample tables are not included. Fetch them as described in METADATA.md at https://github.com/rachadele/sc-manuscript/blob/v1.0.0/METADATA.md. Reference data came from CELLxGENE Census 2024-07-01.
+Sample metadata (per-sample disease, sex, age and similar) and per-sample tables are not included. Fetch them as described in METADATA.md at METADATA.md in the Zenodo data record (https://doi.org/10.5281/zenodo.25254640). Reference data came from CELLxGENE Census 2024-07-01.
 
 ## Related code and license
 
 PavlidisLab/sc-annotation-pipeline (Apache-2.0, release v2.2.0) is a separate repository. This repository is released under the MIT License (`LICENSE`). Cite it with `CITATION.cff`.
+
+## Citation
+Each GitHub release of this repository is archived on Zenodo with a DOI (see the Zenodo badge or search Zenodo for the repository name); cite the release you used and the manuscript "Large-scale reference-guided cell type re-annotation of single-cell brain data" (Schwartz, Poirier-Morency and Pavlidis). The tables behind the figures and the sample metadata are in the Zenodo data record https://doi.org/10.5281/zenodo.25254640.
