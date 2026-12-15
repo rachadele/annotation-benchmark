@@ -14,3 +14,18 @@ data/
 meta/author_cell_annotations/**/*.obs.tsv
 validation/seurat_extra_cells_test/all/
 validation/seurat_extra_cells_test/labeled/
+
+# Release prep (2026-12-15): run outputs and per-sample human tables
+.nextflow/
+*.log
+results/
+scores/
+predictions/
+validation/predict_vs_old_human/*.tsv
+validation/f1_old_vs_new_human/f1_old_vs_new.tsv
+*per_sample*.tsv
+*by_sample*.tsv
+*sample_f1*.tsv
+*samples.tsv
+*.obs.tsv
+*.obs.relabel.tsv
