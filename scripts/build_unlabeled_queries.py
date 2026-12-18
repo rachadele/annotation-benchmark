@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build mouse query h5ads that also hold author-unlabeled cells.
 
-For each study, cells that are in the Gemma mex but absent from the author CTA
-are added back with cell_type = "author_unlabeled". All of them are kept, so each
+For each study, cells that are in the Gemma mex but absent from the author CTA,
+or listed in it with an empty or "NA" label, are added back with cell_type = "author_unlabeled". All of them are kept, so each
 sample keeps its native unlabeled:labeled ratio. The augmented CTA files go into a new
 outdir that links to the source mex and sample metadata, and
 get_gemma_data.nf/bin/regenerate_h5ads_from_local_cta.sh builds the h5ads there.
@@ -68,6 +68,13 @@ def augment_study(study, src, dest, inputs):
     cta_path = os.path.join(src, "cell_type_assignments", f"{study}.celltypes.tsv")
     cta = pd.read_csv(cta_path, sep="\t", dtype={"sample_id": str, "cell_id": str})
     inputs[cta_path] = {"sha256": sha256(cta_path), "mtime": mtime(cta_path)}
+    # A CTA row with an empty or "NA" label is an unlabeled cell (Ling-2024 lists every barcode and gives the
+    # authors' discarded nuclei the label "NA"; pandas reads it as NaN). Drop those rows so the barcode is
+    # treated like one absent from the CTA and is added back below as author_unlabeled.
+    no_label = cta["cell_type"].isna() | cta["cell_type"].astype(str).str.strip().isin(["", "NA"])
+    if no_label.any():
+        print(f"  {study}: {int(no_label.sum())} CTA rows with an empty or NA label counted as unlabeled")
+        cta = cta.loc[~no_label].copy()
 
     h5ad_dir = os.path.join(src, "h5ad", study)
     samples = sorted(f[len(study) + 1:-len(".h5ad")] for f in os.listdir(h5ad_dir) if f.endswith(".h5ad"))
