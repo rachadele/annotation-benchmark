@@ -29,6 +29,7 @@ process GET_CENSUS_ADATA {
         --ref_keys ${ref_keys} \\
         --organ ${params.organ} \\
         --seed ${params.seed} \\
+        ${params.ref_region_split ? '--region_split' : ''} \\
         ${author_annotations_arg} \\
         ${original_celltype_columns_arg}
     """

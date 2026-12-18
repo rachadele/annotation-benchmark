@@ -89,9 +89,10 @@ def subsample_cells(obs, subsample=500, relabel_path="/biof501_proj/meta/relabel
     celltypes = obs[ref_keys[0]].unique()
     final_idx = []
     for celltype in celltypes:
-        celltype_ids = obs[obs[ref_keys[0]] == celltype]['soma_joinid'].values
+        celltype_ids = np.sort(obs[obs[ref_keys[0]] == celltype]['soma_joinid'].values)
         if len(celltype_ids) > subsample:
-            subsampled_cell_idx = random.sample(list(celltype_ids), subsample)
+            # one stream per cell type, so a type's draw does not depend on which other types are present
+            subsampled_cell_idx = random.Random(f"{seed}:{celltype}").sample(celltype_ids.tolist(), subsample)
         else:
             subsampled_cell_idx = celltype_ids.tolist()
         final_idx.extend(subsampled_cell_idx)
@@ -254,12 +255,17 @@ def get_filtered_obs(census, organism, organ="brain", is_primary=True, disease="
     return cellxgene_census.get_obs(census, organism, value_filter=value_filter)
 
 
+# Census obs `tissue` values counted as hippocampus for region-split references; every other tissue is cortex
+HIPPOCAMPAL_TISSUES = ["hippocampal formation", "subicular complex", "entorhinal cortex",
+                       "lateral entorhinal cortex", "medial entorhinal cortex"]
+
+
 def get_census(census_version="2024-07-01", organism="homo_sapiens", subsample=5, split_column="dataset_id", organ="brain",
                ref_collections=["Transcriptomic cytoarchitecture reveals principles of human neocortex organization", "SEA-AD: Seattle Alzheimer's Disease Brain Cell Atlas"],
                relabel_path="../meta/census_map_human.tsv",
                seed=42,
                ref_keys=["subclass","class","family"],
-               original_celltypes=None):
+               original_celltypes=None, region_split=False):
 
     organism_name_mapping = {
         "homo_sapiens": "Homo sapiens",
@@ -291,6 +297,27 @@ def get_census(census_version="2024-07-01", organism="homo_sapiens", subsample=5
             relabel_path=relabel_path, ref_keys=ref_keys,
             original_celltypes=original_celltypes, seed=seed
         )
+
+        if region_split:
+            # add "<name> region cortex" and "<name> region hippocampus" for whole cortex and for every
+            # dataset reference with at least 1000 cells in each region (others, e.g. MOp, stay as they are)
+            region = obs["tissue"].isin(HIPPOCAMPAL_TISSUES).map({True: "hippocampus", False: "cortex"})
+            print(pd.crosstab([obs["dataset_title"], obs["tissue"]], region).to_string())
+            pools = [("whole cortex", obs)]
+            if split_column == "dataset_id":
+                pools += [(g["dataset_title"].iloc[0], g) for _, g in obs.groupby(split_column)
+                          if g["dataset_title"].iloc[0] in refs]
+            for name, pool in pools:
+                parts = dict(list(pool.groupby(region)))
+                if len(parts) < 2 or min(len(g) for g in parts.values()) < 1000:
+                    continue
+                for r, g in parts.items():
+                    refs[f"{name} region {r}"] = extract_ref(
+                        g, census=census, organism=organism_query,
+                        dataset_info=dataset_info, subsample=subsample,
+                        relabel_path=relabel_path, ref_keys=ref_keys,
+                        original_celltypes=original_celltypes, seed=seed
+                    )
 
         for name, ref in refs.items():
             for col in ref.obs.columns:

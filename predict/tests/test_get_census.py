@@ -88,6 +88,12 @@ class TestSubsampleCells:
         # Two subclasses (SubA, SubB), each capped at 500
         assert len(result) == 1000
 
+    def test_draw_of_a_type_does_not_depend_on_other_types(self, relabel_path):
+        both = make_obs(n_per_type=600)                      # typeA (SubA) ids 0-599, typeB (SubB) ids 600-1199
+        only_b = both[both["cell_type"] == "typeB"]
+        kw = dict(subsample=500, relabel_path=relabel_path, ref_keys=REF_KEYS, seed=42)
+        assert subsample_cells(both, **kw)[500:] == subsample_cells(only_b, **kw)
+
     def test_takes_all_when_below_limit(self, relabel_path):
         obs = make_obs(n_per_type=10)
         result = subsample_cells(obs, subsample=500, relabel_path=relabel_path,

@@ -30,6 +30,8 @@ def parse_arguments():
                         help='Path to directory of per-dataset author cell type obs TSVs')
     parser.add_argument('--original_celltype_columns', type=str, default=None,
                         help='Path to TSV mapping dataset_title to author cell type column name')
+    parser.add_argument('--region_split', action='store_true',
+                        help='Also write cortex and hippocampus references (census obs tissue; utils.HIPPOCAMPAL_TISSUES)')
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()
         return known_args
@@ -97,7 +99,8 @@ def main():
         ref_collections=ref_collections,
         seed=SEED,
         ref_keys=ref_keys,
-        original_celltypes = original_celltypes
+        original_celltypes = original_celltypes,
+        region_split = args.region_split
     )
     
     refs.pop('All - A single-cell transcriptomic atlas characterizes ageing tissues in the mouse - Smart-seq2', None)
