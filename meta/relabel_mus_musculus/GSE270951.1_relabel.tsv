@@ -2,7 +2,6 @@ cell_type	subclass
 Glutamatergic --- PT --- L5 PPP	L5 ET
 Glutamatergic --- L4/5/6 IT Car3 --- L4/5 IT CTX	L2/3-6 IT
 Glutamatergic --- L2/3 IT --- L3 IT ENT	L2/3-6 IT
-Glutamatergic --- PT --- L4 RSP-ACA	L4 RSP-ACA
 Glutamatergic --- L2/3 IT --- L2/3 IT CTX	L2/3-6 IT
 Glutamatergic --- NP/CT/L6b --- L6 CT CTX	CT
 Glutamatergic --- L4/5/6 IT Car3 --- L5 IT CTX	L2/3-6 IT
