@@ -2,7 +2,7 @@ cell_type	subclass
 BMEC	Endothelial
 Neuron	Neuron
 VECA	Endothelial
-Other_immune_cells	Non-neuron
+Other_immune_cells	CNS macrophage
 VLMC	VLMC
 NPC	Neural stem cell
 OPC	OPC
