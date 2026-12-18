@@ -1,0 +1,17 @@
+cell_type	subclass
+BMEC	Endothelial
+Neuron	Neuron
+VECA	Endothelial
+Other_immune_cells	Non-neuron
+VLMC	VLMC
+NPC	Neural stem cell
+OPC	OPC
+VSMC	SMC
+Ependymal	Vascular
+Macrophage	Macrophage
+Astrocyte	Astrocyte
+Perictye	Pericyte
+Choroid	Vascular
+Reelin_neuron	Cajal-Retzius cell
+Microglia	Microglia
+Oligodendrocyte	Oligodendrocyte

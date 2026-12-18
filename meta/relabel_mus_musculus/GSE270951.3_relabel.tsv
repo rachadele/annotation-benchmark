@@ -1,0 +1,30 @@
+cell_type	subclass
+Glutamatergic --- L4/5/6 IT Car3 --- L4/5 IT CTX	L2/3-6 IT
+Glutamatergic --- L2/3 IT --- L2/3 IT CTX	L2/3-6 IT
+Glutamatergic --- NP/CT/L6b --- L6 CT CTX	CT
+Glutamatergic --- L4/5/6 IT Car3 --- L5 IT CTX	L2/3-6 IT
+Non-Neuronal --- Other --- Micro-PVM	Microglia
+Glutamatergic --- L2/3 IT --- L2/3 IT ENTl	L2/3-6 IT
+Glutamatergic --- L2/3 IT --- L2/3 IT RHP	L2/3-6 IT
+Glutamatergic --- NP/CT/L6b --- NP SUB	NP
+Glutamatergic --- NP/CT/L6b --- L6b CTX	L6b
+Non-Neuronal --- Other --- Oligo	Oligodendrocyte
+Glutamatergic --- L2/3 IT --- L2/3 IT PPP	L2/3-6 IT
+Glutamatergic --- DG/SUB/CA --- CA2-IG-FC	CA2-IG-FC
+Glutamatergic --- PT --- L5 PT CTX	L5 ET
+Glutamatergic --- NP/CT/L6b --- L5/6 NP CTX	NP
+Glutamatergic --- NP/CT/L6b --- NP PPP	NP
+Glutamatergic --- DG/SUB/CA --- DG	DG
+Glutamatergic --- NP/CT/L6b --- L6b/CT ENT	L6b
+Non-Neuronal --- Other --- SMC-Peri	SMC
+Glutamatergic --- DG/SUB/CA --- SUB-ProS	SUB-ProS
+GABAergic --- CGE --- Sncg	SNCG
+Glutamatergic --- DG/SUB/CA --- CA1-ProS	CA1-ProS
+GABAergic --- MGE --- Sst	SST
+Non-Neuronal --- Other --- Endo	Endothelial
+Glutamatergic --- L4/5/6 IT Car3 --- L5/6 IT TPE-ENT	L2/3-6 IT
+Glutamatergic --- L2/3 IT --- L2 IT ENTl	L2/3-6 IT
+Non-Neuronal --- Other --- Astro	Astrocyte
+Glutamatergic --- L4/5/6 IT Car3 --- L6 IT CTX	L2/3-6 IT
+Glutamatergic --- NP/CT/L6b --- CT SUB	CT
+Glutamatergic --- Other --- CR	Cajal-Retzius cell

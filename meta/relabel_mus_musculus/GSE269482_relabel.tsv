@@ -1,0 +1,18 @@
+cell_type	subclass
+Inh Grin3a	GABAergic
+OPCs	OPC
+Exc L5PT	L5 ET
+Exc L2/3	L2/3-6 IT
+Exc L5NP	NP
+Ast	Astrocyte
+Inh Vip	VIP
+Inh Pval	PVALB
+Exc L6IT	L2/3-6 IT
+Exc L5IT	L2/3-6 IT
+Inh Npy	GABAergic
+Exc L6b	L6b
+Olg	Oligodendrocyte
+Exc L6a	Cortical glutamatergic
+Endo	Endothelial
+Mg	Microglia
+Exc L4	L2/3-6 IT

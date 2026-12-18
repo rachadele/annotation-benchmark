@@ -1,0 +1,13 @@
+cell_type	subclass
+endothelial cell	Endothelial
+astrocyte	Astrocyte
+oligodendrocyte	Oligodendrocyte
+oligodendrocyte precursor cell	OPC
+microglial cell	Microglia
+mural cell	Vascular
+hippocampal mossy fibre	Hippocampal glutamatergic
+erythrocyte	unknown
+GABAergic neuron	GABAergic
+neuroblast	Neural stem cell
+ependymal cell	Vascular
+glutamatergic neuron 0	Hippocampal glutamatergic

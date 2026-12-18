@@ -1,0 +1,8 @@
+cell_type	subclass
+Ex_neuron	Cortical glutamatergic
+Oligo	Oligodendrocyte
+Vascular	Vascular
+OPC	OPC
+Astro	Astrocyte
+Micro	Microglia
+In_neuron	GABAergic

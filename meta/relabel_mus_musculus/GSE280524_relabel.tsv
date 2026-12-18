@@ -1,0 +1,12 @@
+cell_type	subclass
+endothelial cell	Endothelial
+oligodendrocyte	Oligodendrocyte
+oligodendrocyte precursor cell	OPC
+microglial cell	Microglia
+perivascular fibroblast	Vascular
+inhibitory neuron	GABAergic
+choroid plexus epithelial cell	Vascular
+neuroblast	Neural stem cell
+ependymal cell	Vascular
+glutamatergic neuron	Hippocampal glutamatergic
+hippocampal astrocyte	Astrocyte

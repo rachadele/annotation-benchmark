@@ -1,0 +1,11 @@
+cell_type	subclass
+endothelial cell	Endothelial
+astrocyte	Astrocyte
+oligodendrocyte	Oligodendrocyte
+oligodendrocyte precursor cell	OPC
+microglial cell	Microglia
+mural cell	Vascular
+oligodendrocyte, astrocyte	unknown
+immune cell	Non-neuron
+neuron	Neuron
+choroid plexus epithelial cell	Vascular

@@ -1,0 +1,11 @@
+cell_type	subclass
+endothelial cell	Endothelial
+astrocyte	Astrocyte
+oligodendrocyte	Oligodendrocyte
+oligodendrocyte precursor cell	OPC
+microglial cell	Microglia
+vascular leptomeningeal cell	VLMC
+inhibitory neuron	GABAergic
+excitatory neuron	Cortical glutamatergic
+arachnoid barrier cell	Vascular
+smooth muscle cell	SMC

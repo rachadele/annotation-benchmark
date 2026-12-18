@@ -1,0 +1,20 @@
+cell_type	subclass
+VIP Inhibitory Neurons	VIP
+Astrocytes	Astrocyte
+Lamp5 Inhibitory Neurons	LAMP5
+Fibroblast-Like	Vascular
+Other Vascular	Vascular
+L6 CT Excitatory Neurons	CT
+L6b Excitatory Neurons	L6b
+L5 ET Excitatory Neurons	L5 ET
+L5 IT Excitatory Neurons	L2/3-6 IT
+OPC	OPC
+Sst Inhibitory Neurons	SST
+Excitatory Neurons	Cortical glutamatergic
+Sst Chodl Inhibitory Neurons	SST
+L2/3 IT Excitatory Neurons	L2/3-6 IT
+ODC	Oligodendrocyte
+Endothelial	Endothelial
+Microglia	Microglia
+L6 IT Excitatory Neurons	L2/3-6 IT
+Pvalb Inhibitory Neurons	PVALB

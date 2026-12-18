@@ -1,0 +1,13 @@
+cell_type	subclass
+Ependyma	Vascular
+ODC	Oligodendrocyte
+Astrocytes	Astrocyte
+Inhibitory Neurons	GABAergic
+Fibroblast-like	Vascular
+Choroid Plexus	Vascular
+Neurogenesis	Neural stem cell
+Other Vascular	Vascular
+Endothelial	Endothelial
+OPC	OPC
+Microglia	Microglia
+Excitatory Neurons	Cortical glutamatergic
