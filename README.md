@@ -17,9 +17,13 @@ nextflow run score/main.nf --predict_dir <predict outdir> --ref_dir <reference s
 
 `predict` wrote `predictions/<method>/<study>/<ref>/<query>/probs.tsv.gz` and `params.yaml` (with the git commit). `score` wrote `cutoff_<c>/<method>/<study>/<ref>/<query>/` with metrics, predicted labels and confusion matrices, plus `score_params.yaml`. For the split mouse hierarchy (Figure S9, branch `split-glutamatergic-family`, merged into `main`) we rescored the unsplit predictions with `scripts/make_split_predict_dir.py`.
 
+## Region-matched references (mouse)
+
+With `ref_region_split` (true in `predict/params.mm.json`, false for human) `predict` also built `<name>_region_cortex` and `<name>_region_hippocampus` references from census obs `tissue` (`lib/utils.py` `HIPPOCAMPAL_TISSUES`) for whole cortex and for each dataset reference with at least 1,000 cells in both regions; MOp stayed unsplit. Each cell type was drawn from its own seeded stream. `score/bin/assign_regions.py` assigned each query sample to cortex or hippocampus from sample metadata, with `meta/sample_region_overrides.tsv` taking precedence, and wrote `sample_region_assignment.tsv` and `unassignable_samples.tsv` beside `score_params.yaml`. `score` scored a region reference only for samples of the same region.
+
 ## Paths and software
 
-Site paths live in `config/paths.env` (workspace, Nextflow results and work roots, conda env directory, sc-annotation-pipeline checkout). An environment variable with the same name overrides each value. Python reads them through `lib/repo_paths.py`, R through `lib/repo_paths.R` and shell through `config/load_paths.sh`. The Nextflow pipelines take the same values as params (`conda_envs`, `nf_root`, `nf_work`). Some notes in `docs/` still name our cluster paths. Environments are in `envs/` (`r-manuscript.yml`, its lock file and `scanpyenv.yml`).
+Site paths live in `config/paths.env` (workspace, Nextflow results and work roots, conda env directory, sc-annotation-pipeline checkout). An environment variable with the same name overrides each value. Python reads them through `lib/repo_paths.py`, R through `lib/repo_paths.R` and shell through `config/load_paths.sh`. The Nextflow pipelines take the same values as params (`conda_envs`, `nf_root`, `nf_work`). Environments are in `envs/` (`r-manuscript.yml`, its lock file and `scanpyenv.yml`).
 
 ## Data
 
@@ -30,4 +34,4 @@ Sample metadata (per-sample disease, sex, age and similar) and per-sample tables
 PavlidisLab/sc-annotation-pipeline (Apache-2.0, release v2.2.0) is a separate repository. This repository is released under the MIT License (`LICENSE`). Cite it with `CITATION.cff`.
 
 ## Citation
-Each GitHub release of this repository is archived on Zenodo with a DOI (see the Zenodo badge or search Zenodo for the repository name); cite the release you used and the manuscript "Large-scale reference-guided cell type re-annotation of single-cell brain data" (Schwartz, Poirier-Morency and Pavlidis). The tables behind the figures and the sample metadata are in the Zenodo data record https://doi.org/10.5281/zenodo.25254640.
+Cite the Zenodo release you used and the manuscript "Large-scale reference-guided cell type re-annotation of single-cell brain data" (Schwartz, Poirier-Morency and Pavlidis). The tables behind the figures and the sample metadata are in the Zenodo data record https://doi.org/10.5281/zenodo.25254640.

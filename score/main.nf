@@ -12,6 +12,7 @@ nextflow.enable.dsl = 2
 include { SCORE_CUTOFFS } from "$projectDir/modules/local/score_cutoffs/main"
 //include { QC_REPORTING  } from "$projectDir/subworkflows/local/qc_reporting/main"
 include { SAVE_PARAMS   } from "$projectDir/modules/local/save_params/main"
+include { ASSIGN_REGIONS } from "$projectDir/modules/local/assign_regions/main"
 
 workflow {
     if (!params.predict_dir) error "set --predict_dir to the stage 1 output dir (the one that holds predictions/ and queries/)"
@@ -31,6 +32,26 @@ workflow {
              file("${ref_dir}/${ref_name}.ref_counts.tsv", checkIfExists: true),
              file("${ref_dir}/ref_region.yaml", checkIfExists: true)]
         }
+
+    // Region-split references ("<name>_region_cortex|hippocampus", predict --ref_region_split) are scored only for
+    // samples assigned to the same region; unassignable samples keep the unsplit references only.
+    def ref_region = { String r -> def m = (r =~ /_region_(cortex|hippocampus)$/); m.find() ? m.group(1) : null }
+    if (params.sample_meta_dirs) {
+        ASSIGN_REGIONS(params.sample_meta_dirs, params.predict_dir, file(params.region_overrides, checkIfExists: true))
+        sample_region = ASSIGN_REGIONS.out.assignment
+            .splitCsv(header: true, sep: '\t')
+            .map { row -> [row.study, row.query, row.query_region] }
+        predictions = predictions
+            .map { p -> [p[1], p[3], p] }
+            .combine(sample_region, by: [0, 1])
+            .filter { study, query, p, region -> ref_region(p[2]) == null || ref_region(p[2]) == region }
+            .map { study, query, p, region -> p }
+    } else {
+        predictions = predictions.map { p ->
+            if (ref_region(p[2])) error "region-split reference ${p[2]} found: set --sample_meta_dirs so samples are scored against their own region only"
+            p
+        }
+    }
 
     SCORE_CUTOFFS(params.ref_keys.join(' '), predictions)
 

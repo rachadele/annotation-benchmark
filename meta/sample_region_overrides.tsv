@@ -1,0 +1,10 @@
+study	sample_id	region	reason
+GSE267545.1	1699015	cortex	region column is swapped against sample name, tissue and BioSource; sample name and tissue agree and are used
+GSE267545.1	1699017	cortex	region column is swapped against sample name, tissue and BioSource; sample name and tissue agree and are used
+GSE267545.1	1699016	hippocampus	region column is swapped against sample name, tissue and BioSource; sample name and tissue agree and are used
+GSE267545.1	1699018	hippocampus	region column is swapped against sample name, tissue and BioSource; sample name and tissue agree and are used
+GSE199460.2	1161378	unassignable	metadata say brain only (no cortex or hippocampus term); excluded from region-matched scoring
+GSE199460.2	1161379	unassignable	metadata say brain only (no cortex or hippocampus term); excluded from region-matched scoring
+GSE199460.2	1161380	unassignable	metadata say brain only (no cortex or hippocampus term); excluded from region-matched scoring
+GSE199460.2	1161381	unassignable	metadata say brain only (no cortex or hippocampus term); excluded from region-matched scoring
+GSE199460.2	1161382	unassignable	metadata say brain only (no cortex or hippocampus term); excluded from region-matched scoring

@@ -16,5 +16,6 @@
         "global"
     ],
     "author_annotations_path": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/2024-07-01",
-    "original_celltype_columns": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/2024-07-01/original_celltype_columns.tsv"
+    "original_celltype_columns": "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/author_cell_annotations/2024-07-01/original_celltype_columns.tsv",
+    "ref_region_split": true
 }

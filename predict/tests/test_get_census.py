@@ -12,7 +12,7 @@ from unittest.mock import patch, MagicMock, call
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
 REPO_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
-from utils import subsample_cells, extract_ref, split_refs, get_census, CELL_COLUMNS
+from utils import subsample_cells, extract_ref, split_refs, get_census, CELL_COLUMNS, HIPPOCAMPAL_TISSUES
 
 REF_KEYS = ["subclass", "class", "family"]
 
@@ -29,6 +29,7 @@ def relabel_path(tmp_path):
         "typeA\tSubA\tClassA\tFamilyA\n"
         "typeB\tSubB\tClassB\tFamilyB\n"
         "typeC\tSubA\tClassA\tFamilyA\n"
+        "typeD\tSubD\tClassD\tFamilyD\n"
     )
     p = tmp_path / "relabel.tsv"
     p.write_text(content)
@@ -93,6 +94,16 @@ class TestSubsampleCells:
         only_b = both[both["cell_type"] == "typeB"]
         kw = dict(subsample=500, relabel_path=relabel_path, ref_keys=REF_KEYS, seed=42)
         assert subsample_cells(both, **kw)[500:] == subsample_cells(only_b, **kw)
+
+    def test_adding_a_type_does_not_change_other_types_draws(self, relabel_path):
+        # a new type listed first (as L4 RSP-ACA was) used to shift the shared stream and redraw every later type
+        old = make_obs(n_per_type=600)                                       # typeA, typeB
+        new = make_obs(n_per_type=600, cell_types=("typeD", "typeA", "typeB"))
+        new["soma_joinid"] = new["soma_joinid"].map(lambda j: j - 600 if j >= 600 else j + 100000)  # same ids for A and B
+        kw = dict(subsample=500, relabel_path=relabel_path, ref_keys=REF_KEYS, seed=42)
+        r_old, r_new = subsample_cells(old, **kw), subsample_cells(new, **kw)
+        assert len(r_new) == 1500
+        assert sorted(r_old) == sorted(j for j in r_new if j < 100000)
 
     def test_takes_all_when_below_limit(self, relabel_path):
         obs = make_obs(n_per_type=10)
@@ -404,3 +415,62 @@ class TestGetCensus:
 
         assert captured_organism["split"] == "Mus musculus"
         assert captured_organism["extract"] == "Mus musculus"
+
+    @staticmethod
+    def _census_with_obs(obs):
+        mock_census = MagicMock()
+        mock_census.__enter__ = MagicMock(return_value=mock_census)
+        mock_census.__exit__ = MagicMock(return_value=False)
+        info = obs.drop_duplicates("dataset_id")[["dataset_id", "dataset_title", "collection_name"]].assign(soma_joinid=0)
+        mock_census["census_info"]["datasets"].read().concat().to_pandas.return_value = info
+        return mock_census
+
+    def test_region_split_counts_and_mop_stays_unsplit(self, relabel_path):
+        # yao: 1200 cortex + 1200 hippocampal cells (split); mop: 2000 cortex cells only (not split);
+        # small: 1500 cortex + 500 hippocampus (fewer than 1000 in one region, not split)
+        def ds(did, tissues):
+            return pd.DataFrame({"dataset_id": did, "dataset_title": f"Title {did}", "collection_name": "Good",
+                                 "cell_type": "typeA", "tissue": tissues})
+        obs = pd.concat([
+            ds("yao", ["primary visual cortex"] * 1200 + ["hippocampal formation"] * 600 + ["entorhinal cortex"] * 600),
+            ds("mop", ["primary motor cortex"] * 2000),
+            ds("small", ["auditory cortex"] * 1500 + ["subicular complex"] * 500),
+        ], ignore_index=True)
+        obs["soma_joinid"] = range(len(obs))
+        drawn = {}
+
+        def fake_extract_ref(pool, **kwargs):
+            m = MagicMock()
+            m.pool = pool
+            return m
+
+        with patch("utils.cellxgene_census.open_soma", return_value=self._census_with_obs(obs)), \
+             patch("utils.get_filtered_obs", return_value=obs.drop(columns=["dataset_title", "collection_name"])), \
+             patch("utils.split_refs", return_value={f"Title {d}": MagicMock() for d in ("yao", "mop", "small")}), \
+             patch("utils.extract_ref", side_effect=fake_extract_ref):
+            refs = get_census(organism="mus_musculus", ref_collections=["Good"], relabel_path=relabel_path,
+                              ref_keys=REF_KEYS, region_split=True)
+
+        split = {k: refs[k].pool for k in refs if " region " in k}
+        assert set(split) == {"whole cortex region cortex", "whole cortex region hippocampus",
+                              "Title yao region cortex", "Title yao region hippocampus"}
+        n = {k: len(v) for k, v in split.items()}
+        assert n == {"whole cortex region cortex": 1200 + 2000 + 1500, "whole cortex region hippocampus": 1200 + 500,
+                     "Title yao region cortex": 1200, "Title yao region hippocampus": 1200}
+        for k, v in split.items():
+            assert v["tissue"].isin(HIPPOCAMPAL_TISSUES).all() == k.endswith("hippocampus")
+            assert (~v["tissue"].isin(HIPPOCAMPAL_TISSUES)).all() == k.endswith("cortex")
+        assert "Title mop" in refs and not any(k.startswith("Title mop region") for k in refs)
+        assert not any(k.startswith("Title small region") for k in refs)
+        assert len(refs["whole cortex"].pool) == len(obs)
+
+    def test_no_region_references_without_region_split(self, relabel_path):
+        obs = pd.DataFrame({"dataset_id": "yao", "dataset_title": "Title yao", "collection_name": "Good", "cell_type": "typeA",
+                            "tissue": ["primary visual cortex"] * 1200 + ["hippocampal formation"] * 1200})
+        obs["soma_joinid"] = range(len(obs))
+        with patch("utils.cellxgene_census.open_soma", return_value=self._census_with_obs(obs)), \
+             patch("utils.get_filtered_obs", return_value=obs.drop(columns=["dataset_title", "collection_name"])), \
+             patch("utils.split_refs", return_value={"Title yao": MagicMock()}), \
+             patch("utils.extract_ref", return_value=MagicMock()):
+            refs = get_census(organism="mus_musculus", ref_collections=["Good"], relabel_path=relabel_path, ref_keys=REF_KEYS)
+        assert set(refs) == {"Title yao", "whole cortex"}

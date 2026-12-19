@@ -18,6 +18,9 @@ process SAVE_PARAMS {
     relabel_r: ${params.relabel_r}
     relabel_r_sha256: \$(sha256sum ${params.relabel_r} | cut -d' ' -f1)
     nmads: ${params.nmads}
+    sample_meta_dirs: ${params.sample_meta_dirs}
+    region_overrides: ${params.region_overrides}
+    region_overrides_sha256: \$(sha256sum ${params.region_overrides} | cut -d' ' -f1)
     outdir: ${params.outdir}
     git_commit: \$(git -C ${projectDir} rev-parse HEAD)
     started: \$(date -Iseconds)

@@ -1,23 +1,22 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-Cell-type annotation benchmark, split into two linked Nextflow (DSL2) pipelines. It continues the `unlabeled-cells-cutoff` branch of `nextflow_eval_pipeline` (a sibling directory). See `README.md` for output layouts and `docs/handoff-unlabeled-cells-cutoff.md` for the author-unlabeled-cells design and the code paths it touches.
+Cell-type annotation benchmark, split into two linked Nextflow (DSL2) pipelines. It continues the `unlabeled-cells-cutoff` branch of `nextflow_eval_pipeline`. See `README.md` for output layouts and `docs/handoff-unlabeled-cells-cutoff.md` for author-unlabeled cells.
 
 ## Architecture
 
-- `predict/` (stage 1) maps queries to the scVI model and writes per-cell label probabilities for SCVI RF, SCVI kNN and Seurat. It has no cutoff and no `use_gap`. Reruns are slow, so change it rarely.
-- `score/` (stage 2) reads only what stage 1 published (`--predict_dir`) and, for every cutoff, calls cells "unknown" below the cutoff, scores them, and plots confusion matrices. The QC plots and MultiQC report (`QC_REPORTING`) are commented out in `score/main.nf` for now. `bin/classify_all.py` scores all cutoffs in one task, so adding a cutoff costs only scoring. Reruns are cheap.
+- `predict/` (stage 1) maps queries to the scVI model and writes per-cell label probabilities for SCVI RF, SCVI kNN and Seurat. No cutoff; reruns are slow.
+- `score/` (stage 2) reads only what stage 1 published (`--predict_dir`) and, for every cutoff, calls cells "unknown" below the cutoff, scores them, and plots confusion matrices. `QC_REPORTING` is commented out. `bin/classify_all.py` scores all cutoffs in one task.
 - `lib/utils.py` is the single shared helper module. `predict/bin/utils.py` and `score/bin/utils.py` are symlinks to it, so edit `lib/utils.py` only.
 - `data/` holds symlinks to results on cosmos (`human`, `refs_scvi/<organism>`, `refs_seurat/<organism>`).
-- `meta/` holds relabel tables (`relabel_<organism>/<study>_relabel.tsv`) and census maps. `assets/` holds marker genes, gene mapping and the MultiQC config. Pipeline params files point into these.
+- `meta/` holds relabel tables (`relabel_<organism>/<study>_relabel.tsv`) and census maps. `assets/` holds marker genes, gene mapping and the MultiQC config.
 - Output paths encode the run: `predict` writes under `/cosmos/data/nextflow-eval-pipeline/predictions/<branch>/<census>/<organism>/<subsample_query>/<ref_split>/<normalization>/ref_<N>`. `score` derives its `outdir` from `--predict_dir` by swapping `/predictions/` for `/results/` and inserting `gap_<use_gap>` above `ref_<N>` (`score/conf/params.config`). Keep that path shape, since `evaluation_summary.nf` and other consumers read it.
+- Region-matched references (mouse): `ref_region_split` (true in `params.mm.json`) adds `<name>_region_cortex|hippocampus` references. `score` assigns each sample a region (`bin/assign_regions.py`, `meta/sample_region_overrides.tsv` wins; `--sample_meta_dirs`, default the mouse metadata) and scores region references only for samples of that region. It writes `sample_region_assignment.tsv` and `unassignable_samples.tsv` in `ref_<N>/`.
 - Author-unlabeled cells carry the ground truth `author_unlabeled`. They are kept out of precision/recall/F1 and the confusion matrices, and `classify_all.py` writes their unknown rates separately to `unlabeled_qc/`.
 - Stage 1 `git_branch` defaults to the current git branch name and is part of the output path. A new branch therefore does not reuse reference caches. Pass `--git_branch <name>` to reuse existing ones (the human script uses `knn-and-ma-et-al`; mouse references live under `census-map-fixes`).
 
 ## Commands
 
-Run from inside the pipeline directory. Both use the `conda` profile and `-resume`. Add `-process.executor slurm` for cluster runs, and use tmux for long runs.
+Run from inside the pipeline directory with `-profile conda -resume`; add `-process.executor slurm` on the cluster and use tmux.
 
 ```bash
 # Stage 1 (organism params: params.mm.json or params.hs.json)
